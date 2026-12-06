@@ -1,0 +1,13 @@
+{
+  "name": "video-to-audio-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Video to Audio site and deterministic quality checks",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-site.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
