@@ -1,0 +1,150 @@
+name: Preview and Production Deployment
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    name: Quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unified site quality checks
+        run: npm run check
+
+  build:
+    name: Build static site
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Create static output directory
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/assets
+          cp index.html robots.txt sitemap.xml _site/
+          cp assets/styles.css assets/app.js _site/assets/
+
+      - name: Verify output contents
+        run: |
+          set -euo pipefail
+          test -s _site/index.html
+          test -s _site/assets/styles.css
+          test -s _site/assets/app.js
+          test -s _site/robots.txt
+          test -s _site/sitemap.xml
+          grep -q 'data-page="convert"' _site/index.html
+          grep -q 'download-button' _site/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 600
+
+      - name: Verify deployed pages and static resources
+        env:
+          DEPLOY_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_URL"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+            --output /tmp/video-to-audio-index.html "${DEPLOY_URL%/}/"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+            --output /tmp/video-to-audio-styles.css "${DEPLOY_URL%/}/assets/styles.css"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+            --output /tmp/video-to-audio-app.js "${DEPLOY_URL%/}/assets/app.js"
+          grep -q '<title>Video to Audio' /tmp/video-to-audio-index.html
+          grep -q 'data-page="home"' /tmp/video-to-audio-index.html
+          grep -q 'data-page="convert"' /tmp/video-to-audio-index.html
+          grep -q 'data-page="pricing"' /tmp/video-to-audio-index.html
+          grep -q 'data-page="legal"' /tmp/video-to-audio-index.html
+          grep -q 'data-page="contact"' /tmp/video-to-audio-index.html
+          grep -q 'download-button' /tmp/video-to-audio-index.html
+          test -s /tmp/video-to-audio-styles.css
+          test -s /tmp/video-to-audio-app.js
+
+      - name: Generate release evidence
+        env:
+          DEPLOY_ENV: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+          DEPLOYED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          DEPLOY_URL: ${{ steps.deployment.outputs.page_url }}
+          PREVIEW_URL: ${{ github.event_name == 'pull_request' && steps.deployment.outputs.page_url || '' }}
+          PRODUCTION_URL: ${{ github.event_name == 'push' && steps.deployment.outputs.page_url || '' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          DEPLOYED_AT="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          mkdir -p docs/shipsite/changes/video-to-audio
+          {
+            echo '# Video to Audio 发布证据'
+            echo
+            echo "- **部署环境：** ${DEPLOY_ENV}"
+            echo "- **部署提交 SHA：** ${DEPLOYED_SHA}"
+            echo "- **工作流运行：** ${RUN_URL}"
+            echo "- **预览 URL：** ${PREVIEW_URL:-本次运行未生成}"
+            echo "- **生产 URL：** ${PRODUCTION_URL:-本次运行未生成}"
+            echo "- **部署/验证记录时间（UTC）：** ${DEPLOYED_AT}"
+            echo '- **静态构建输出：** `_site`（`index.html`、`assets/`、`robots.txt`、`sitemap.xml`）'
+            echo '- **缓存策略：** 依赖缓存由 `actions/setup-node` 的 npm 缓存提供；站点部署使用 GitHub Pages 默认缓存，不声明未配置的自定义缓存头。稳定名称的静态资源可能受 CDN TTL 影响。'
+            echo '- **失败与回滚边界：** 部署或 HTTP 校验失败时工作流失败且不会声明发布成功；GitHub Pages 保留此前有效部署，恢复方式为重新部署最近一次已知成功的提交。'
+            echo "- **本次部署 URL：** ${DEPLOY_URL}"
+            echo '- **自动化验证：** 已检查首页、核心工具、价格、法务、联系入口标记以及 CSS/JS 静态资源 HTTP 响应。浏览器媒体转换、音频播放和下载仍需人工冒烟测试。'
+          } > docs/shipsite/changes/video-to-audio/release-evidence.md
+
+      - name: Upload release evidence artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-evidence-${{ github.run_id }}
+          path: docs/shipsite/changes/video-to-audio/release-evidence.md
+          if-no-files-found: error
