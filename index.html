@@ -1,376 +1,1022 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#0b5fff">
-  <title>Video to Audio — Free Video to MP3 Converter, No Upload</title>
-  <meta id="meta-description" name="description" content="Convert video to audio in your browser. Extract MP3, WAV, FLAC or AAC from MP4, MOV, WebM, AVI and MKV. Free, no signup, files never leave your device.">
-  <link id="canonical-link" rel="canonical" href="https://videotoaudio.site/">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/styles.css">
-  <script defer src="assets/app.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Video to Audio — Free Video to MP3 Converter, No Upload</title>
+<link rel="canonical" href="https://videotoaudio.site/" />
+<meta name="description" content="Convert video to audio in your browser. Extract MP3, WAV, FLAC or AAC from MP4, MOV, WebM, AVI and MKV. Free, no signup, files never leave your device." />
+<!-- FFmpeg 0.12 (single-thread core, no SharedArrayBuffer / cross-origin isolation needed) is loaded lazily by the page script on first Convert click, from several CDN mirrors, so a slow or blocked CDN can never freeze navigation or the file picker. -->
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f3f4f1; --card:#ffffff; --ink:#111111; --muted:#666666; --muted2:#6b7280;
+    --line:#d8dad3; --line-soft:#e6e7e1;
+    --blue:#0b5fff; --blue-hover:#0a4fd6;
+    --radius:10px; --radius-s:6px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--blue)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:800px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
+  /* Header */
+  header.site{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:12px 0}
+  .brand{font-weight:700;font-size:1.05rem;margin-right:auto;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-right:16px}
+  .brand .mark{width:30px;height:30px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px}
+  .nav a.nl{color:var(--muted);text-decoration:none;font-size:.94rem;font-weight:500;padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+  .nav a.nl:hover{color:var(--ink)}
+  .nav a.nl.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+  .nav a.nl.right{color:var(--blue);text-decoration:underline;text-underline-offset:3px;margin-left:10px}
+  /* Hero — full-width solid blue band, text left, photo right */
+  .hero-band{background:var(--blue);color:#fff}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:64px 0 72px}
+  .hero-in.solo{grid-template-columns:1fr;max-width:800px;margin:0 auto;padding-left:20px;padding-right:20px}
+  .hero-band h1{font-size:clamp(2.4rem,4.5vw,3rem);font-weight:700;margin:0 0 14px;color:#fff}
+  .hero-band p.sub{font-size:1.08rem;color:rgba(255,255,255,.88);max-width:560px;margin:0;line-height:1.6}
+  .hero-band p.sub.wide{max-width:720px}
+  .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+  .btn-white{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--blue);border:0;border-radius:5px;font-family:var(--font);font-weight:700;font-size:1rem;padding:13px 26px;cursor:pointer;text-decoration:none;min-height:48px}
+  .btn-white:hover{background:#eef3ff}
+  .hero-link{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:1rem}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:.9rem;font-weight:600;color:#fff}
+  .trust span{display:inline-flex;align-items:center;gap:8px}
+  .trust .dot{width:7px;height:7px;background:#fff;flex:none}
+  .hero-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+  @media(max-width:860px){
+    .hero-in{grid-template-columns:1fr;gap:30px;padding:44px 0 52px}
+    .hero-photo{aspect-ratio:16/9}
+  }
+  /* Converter — one wide white card, two columns split by a hairline */
+  .tool-zone{padding-top:48px}
+  .converter{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:36px;display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+  .c-left{padding-right:36px}
+  .c-right{border-left:1px solid var(--line);padding-left:36px;display:flex;flex-direction:column}
+  @media(max-width:860px){
+    .converter{grid-template-columns:1fr;padding:22px}
+    .c-left{padding-right:0}
+    .c-right{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:26px;margin-top:26px}
+  }
+  .drop{border:2px dashed var(--line);border-radius:10px;padding:30px 18px;text-align:center;cursor:pointer;transition:border-color .15s;background:#fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px}
+  .drop:hover,.drop.drag{border-color:var(--blue)}
+  .drop .big{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;margin:10px 0 4px}
+  .drop .small{color:var(--muted);font-size:.9rem;max-width:340px;line-height:1.55}
+  .drop .icon{font-size:28px;line-height:1;color:var(--blue);font-weight:700}
+  .filepick{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;max-width:100%}
+  .filepick-btn{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:8px 16px;font-weight:600;font-size:.9rem;line-height:1.2}
+  .drop:hover .filepick-btn,.drop.drag .filepick-btn{border-color:var(--blue);color:var(--blue)}
+  .filepick-name{color:var(--muted);font-size:.9rem;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:5px;font-family:var(--font);font-weight:700;cursor:pointer;padding:10px 20px;font-size:1rem;text-decoration:none}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-hover)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-lg{padding:14px 26px;width:100%}
+  .fileinfo{display:none;margin-top:16px;border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 16px;background:var(--bg)}
+  .fileinfo.show{display:block}
+  .fileinfo .fname{font-weight:700;word-break:break-all}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-size:.88rem;color:var(--muted)}
+  /* Readout — the instrument panel: duration is the biggest type on the page */
+  .readout{padding-bottom:22px;border-bottom:1px solid var(--line-soft);margin-bottom:22px}
+  .ro-label{font-size:.82rem;font-weight:600;color:var(--muted2);letter-spacing:.02em}
+  .bignum{font-size:76px;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums;margin:2px 0 10px}
+  @media(max-width:480px){.bignum{font-size:56px}}
+  .ro-outrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .ro-out{font-size:1.05rem;font-weight:600}
+  .settings{display:none}
+  .settings.show{display:block}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid>div:first-child,.grid>div:nth-child(2){grid-column:1 / -1}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}.grid>div{grid-column:1 / -1}}
+  label.fl{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--muted)}
+  select,input[type="text"],input[type="number"],input[type="email"],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:#fff;color:var(--ink);font-family:var(--font);font-size:.95rem}
+  select:focus,input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .fmtrow{display:flex;gap:8px;flex-wrap:wrap}
+  .fmt{flex:1;min-width:64px;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:var(--radius-s);cursor:pointer;font-weight:700;background:#fff;color:var(--muted);min-height:44px;display:flex;align-items:center;justify-content:center}
+  .fmt:hover{border-color:var(--blue);color:var(--ink)}
+  .fmt.sel{border-color:var(--blue);color:var(--blue)}
+  .progresswrap{display:none;margin-top:20px}
+  .progresswrap.show{display:block}
+  .bar{height:8px;background:#e7e8e2;border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;background:var(--blue);transition:width .25s}
+  .pstatus{font-size:.88rem;color:var(--muted);margin-top:8px}
+  .result{display:none;margin-top:20px;border:1px solid var(--blue);border-radius:var(--radius-s);padding:18px;background:#fff}
+  .result.show{display:block}
+  .result audio{width:100%;margin:10px 0}
+  .notice{border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;font-size:.92rem;margin-top:16px;display:none;background:#fff;color:var(--ink)}
+  .notice.show{display:block}
+  .privacy-note{margin-top:auto;padding-top:18px;font-size:.86rem;color:var(--muted)}
+  /* Ad placeholder */
+  .adslot{margin:28px 0 0;border:1px dashed var(--line);border-radius:var(--radius-s);color:var(--muted2);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:16px;background:var(--card)}
+  /* Content sections — single narrow column on the grey-green ground */
+  section.block{padding:88px 0 0}
+  section.block h2{font-size:2.1rem;font-weight:700;margin:0 0 10px}
+  section.block .lead{color:var(--muted);max-width:680px;margin:0 0 14px}
+  .feat{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .feat:last-child{border-bottom:0}
+  .feat .fdot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none;margin-top:9px}
+  .feat h3{margin:0 0 4px;font-size:1.15rem;font-weight:700}
+  .feat p{margin:0;color:var(--muted);font-size:.97rem}
+  .steps{margin-top:6px}
+  .step{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .n{width:34px;height:34px;border-radius:6px;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:1rem;flex:none}
+  .step h3{margin:2px 0 6px;font-size:1.12rem}
+  .step p{margin:0;color:var(--muted);font-size:.97rem}
+  .linkcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-top:8px}
+  .linkrow{display:block;padding:20px 24px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line-soft)}
+  .linkrow:last-child{border-bottom:0}
+  .linkrow h3{margin:0 0 4px;font-size:1.12rem;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  .linkrow p{margin:0;color:var(--muted);font-size:.95rem}
+  .tablecard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:8px}
+  table.data{width:100%;border-collapse:collapse;font-size:.95rem}
+  table.data th{text-align:left;font-size:.85rem;font-weight:600;color:var(--muted);padding:13px 16px;border-bottom:1px solid var(--line)}
+  table.data td{padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  table.data tr:last-child td{border-bottom:0}
+  table.data td:first-child{font-weight:700;white-space:nowrap}
+  .srcnote{font-size:.85rem;color:var(--muted2);margin-top:12px}
+  .limits p{color:var(--muted);margin:0 0 14px}
+  .limits p strong{color:var(--ink)}
+  details.faq{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 18px;margin-bottom:10px}
+  details.faq summary{font-weight:600;cursor:pointer;padding:12px 0}
+  details.faq p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+  /* Pricing */
+  .billing-toggle{display:inline-flex;background:#e9eae5;border-radius:999px;padding:4px;margin:34px 0 26px}
+  .billing-toggle button{border:1px solid transparent;background:transparent;font-family:var(--font);font-size:.95rem;font-weight:600;color:var(--muted);padding:8px 22px;border-radius:999px;cursor:pointer;min-height:40px}
+  .billing-toggle button.active{background:#fff;color:var(--blue);border-color:var(--blue)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  @media(max-width:820px){.plans{grid-template-columns:1fr}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;position:relative}
+  .plan.hot{border-color:var(--blue)}
+  .plan h3{margin:0;font-size:1.15rem;font-weight:700}
+  .price{font-size:2.6rem;font-weight:700;letter-spacing:-.02em;margin:12px 0 2px;line-height:1.1}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:500;letter-spacing:0}
+  .plan .pos{color:var(--muted);font-size:.95rem;margin:6px 0 0}
+  .plan ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
+  .plan li{padding:5px 0 5px 24px;position:relative;font-size:.95rem;color:var(--muted)}
+  .plan li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;background:var(--blue);color:#fff;border-radius:4px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+  .btn-soon{background:#e9eae5;color:var(--muted);cursor:not-allowed;width:100%}
+  .paynote{color:var(--muted);max-width:760px}
+  .paynote strong{color:var(--ink)}
+  td.yes{color:var(--blue);font-weight:700}
+  td.no{color:var(--muted2)}
+  /* Views */
+  .view{display:none}
+  .view.active{display:block}
+  .prose{max-width:760px}
+  .prose h2{font-size:2rem;font-weight:700;margin:0 0 12px}
+  .prose h3{margin-top:28px;font-size:1.2rem}
+  .prose p,.prose li{color:var(--muted)}
+  .prose p strong,.prose li strong{color:var(--ink)}
+  .pagepad{padding-top:48px}
+  footer.site{border-top:1px solid var(--line);margin-top:88px;padding:44px 0 40px}
+  .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+  @media(max-width:700px){.footgrid{grid-template-columns:1fr}}
+  .footgrid .fbrand{font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:10px}
+  .footgrid .fbrand .mark{width:28px;height:28px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+  .footgrid p{color:var(--muted);font-size:.9rem;max-width:340px;margin:12px 0 0}
+  .footgrid h4{margin:2px 0 10px;font-size:.92rem;font-weight:700}
+  .footgrid a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:.92rem;min-height:30px}
+  .footgrid a:hover{color:var(--blue)}
+  .fineprint{color:var(--muted2);font-size:.84rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line-soft);max-width:760px}
+  .backlink{font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-bottom:16px}
+</style>
+<script defer data-domain="videotoaudio.site" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlidtry5so");</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="shell nav-shell">
-      <a class="brand" href="#/" data-route="home" aria-label="Video to Audio home">
-        <span class="brand-mark" aria-hidden="true">♪</span>
-        <span>Video to Audio</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#/convert" data-route="convert">Converter</a>
-        <a href="#/pricing" data-route="pricing">Pricing</a>
-        <a href="#/legal" data-route="legal">Legal</a>
-        <a href="#/contact" data-route="contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#/" data-nav="home"><span class="mark">♪</span>Video to Audio</a>
+    <a class="nl" href="#/" data-nav="home">Converter</a>
+    <a class="nl" href="#/mp4-to-mp3" data-nav="mp4-to-mp3">MP4 to MP3</a>
+    <a class="nl" href="#/mov-to-mp3" data-nav="mov-to-mp3">MOV to MP3</a>
+    <a class="nl" href="#/webm-to-mp3" data-nav="webm-to-mp3">WebM to MP3</a>
+    <a class="nl" href="#/how-to" data-nav="how-to">How-to</a>
+    <a class="nl" href="#/pricing" data-nav="pricing">Pricing</a>
+    <a class="nl right" href="#/contact" data-nav="contact">Contact</a>
+  </div>
+</header>
 
-  <main id="main-content" tabindex="-1">
-    <section class="view active" id="view-home" data-page="home">
-      <div class="hero">
-        <div class="shell hero-grid">
-          <div>
-            <p class="eyebrow">Private, browser-based conversion</p>
-            <h1>Video to Audio Converter</h1>
-            <p class="hero-copy">Extract the soundtrack from MP4, MOV, WebM, AVI and MKV files. Create MP3, WAV, FLAC or AAC audio without uploading your video to a conversion server.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#/convert">Convert a video</a>
-              <a class="text-link" href="#/pricing">See free plan and planned features</a>
-            </div>
-            <ul class="trust-list" aria-label="Service benefits">
-              <li>Media stays in your browser</li>
-              <li>No signup or watermark</li>
-              <li>Free single files up to 1 GB</li>
-            </ul>
-          </div>
-          <div class="hero-card" aria-label="Conversion workflow">
-            <span class="step-number">1</span>
-            <div><strong>Choose a local video</strong><span>See its name, size, type and duration</span></div>
-            <span class="step-number">2</span>
-            <div><strong>Extract locally</strong><span>FFmpeg WebAssembly runs on your device</span></div>
-            <span class="step-number">3</span>
-            <div><strong>Preview and download</strong><span>Get a correctly named audio file</span></div>
-          </div>
-        </div>
-      </div>
+<main>
 
-      <div class="shell converter-section" data-converter data-title="Drop your video here"></div>
-
-      <div class="shell content-section">
-        <div class="section-heading">
-          <p class="eyebrow">A focused first release</p>
-          <h2>One conversion task, without the upload</h2>
-          <p>The media engine is downloaded as code, then processes your file on your device. Your video, filename and generated audio are never sent in a network request.</p>
-        </div>
-        <div class="feature-grid">
-          <article><h3>Private by architecture</h3><p>File reads, decoding, encoding, preview and download all happen locally in your browser.</p></article>
-          <article><h3>Real audio output</h3><p>Choose MP3, WAV, FLAC or AAC and receive an audio Blob with the appropriate MIME type and extension.</p></article>
-          <article><h3>Useful recovery</h3><p>Validation errors, unsupported codecs, missing audio tracks, cancellation and engine failures all have clear next steps.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="view" id="view-convert" data-page="convert">
-      <div class="page-heading">
-        <div class="shell narrow">
-          <p class="eyebrow">Core tool</p>
+  <!-- ============ HOME ============ -->
+  <div class="view active" id="view-home">
+    <div class="hero-band">
+      <div class="wrap hero-in">
+        <div>
           <h1>Video to Audio Converter</h1>
-          <p>Choose a video, extract its audio track on your device, then preview and download the result.</p>
+          <p class="sub">Drop in a video and get the audio out — MP3, WAV, FLAC or AAC. Everything runs in your browser, so your files are never uploaded anywhere.</p>
+          <div class="hero-cta">
+            <button class="btn-white" data-scroll="#conv-home">Convert a video</button>
+            <a class="hero-link" href="#/pricing" data-nav="pricing">See pricing</a>
+          </div>
+          <div class="trust">
+            <span><i class="dot"></i>Free &amp; unlimited single files</span>
+            <span><i class="dot"></i>No signup</span>
+            <span><i class="dot"></i>No watermark</span>
+            <span><i class="dot"></i>Files never leave your device</span>
+          </div>
         </div>
+        <img class="hero-photo" src="data:image/jpeg;base64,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" alt="An editor wearing headphones works on a video timeline with a visible audio waveform" />
       </div>
-      <div class="shell converter-section" data-converter data-title="Choose a video to extract"></div>
-      <div class="shell content-section compact">
-        <div class="notice-card">
-          <h2>Before you convert</h2>
-          <ul>
-            <li>Free conversion supports one file at a time, up to 1 GB.</li>
-            <li>The browser engine can decode most MP4, MOV, WebM, AVI and MKV media, but proprietary or damaged codecs may fail.</li>
-            <li>Keep the tab visible for faster processing; background tabs may be throttled by the browser.</li>
-            <li>Output quality cannot exceed the quality of the source audio.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <section class="view" id="view-pricing" data-page="pricing">
-      <div class="page-heading">
-        <div class="shell narrow">
-          <p class="eyebrow">Simple first-release pricing</p>
-          <h1>Pricing</h1>
-          <p>The complete single-file converter is free. Planned paid tiers add capacity and workflows, without reducing the core free tool.</p>
+    <div class="wrap tool-zone">
+      <div data-converter id="conv-home" data-title="Drop your video here"></div>
+      <div class="adslot">Advertisement</div>
+    </div>
+
+    <div class="narrow">
+      <section class="block">
+        <h2>What the tool gives you</h2>
+        <p class="lead">Most online converters upload your video to a server, convert it there, and keep a copy for a while. This one doesn't. The conversion engine (FFmpeg) runs entirely on your device — the same technology, none of the upload.</p>
+        <div class="feat"><span class="fdot"></span><div><h3>Private by design</h3><p>Your video never travels over the network. Close the tab and nothing remains anywhere — there is no server copy to delete.</p></div></div>
+        <div class="feat"><span class="fdot"></span><div><h3>Zero upload, zero waiting</h3><p>Conversion starts the moment you pick a file. There is no upload progress bar and no queue, because there is no server involved at all.</p></div></div>
+        <div class="feat"><span class="fdot"></span><div><h3>No size games</h3><p>Because the work happens on your device, single files up to 1&nbsp;GB convert free, as many times as you like.</p></div></div>
+        <div class="feat"><span class="fdot"></span><div><h3>Full quality control</h3><p>MP3 up to 320&nbsp;kbps for music, WAV or FLAC when you need lossless audio for editing, AAC for compact files.</p></div></div>
+        <div class="feat"><span class="fdot"></span><div><h3>Trim to the part you need</h3><p>Set a start and end time and only that section is extracted — handy for pulling one song or quote out of a long recording.</p></div></div>
+        <div class="feat"><span class="fdot"></span><div><h3>No signup, no watermark</h3><p>The converter is open the moment the page loads. Nothing to register, and nothing is stamped onto your audio.</p></div></div>
+      </section>
+
+      <section class="block">
+        <h2>How to convert</h2>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div><h3>Add your video</h3><p>Drag a video file (MP4, MOV, WebM, AVI, MKV) onto the converter above, or use the file picker. You'll see its name, size and duration before anything happens.</p></div></div>
+          <div class="step"><div class="n">2</div><div><h3>Pick format &amp; quality</h3><p>MP3 is right for most uses — 320 kbps for music, 128 kbps for speech. Choose WAV or FLAC if you're editing the audio later and need it lossless. Optionally set start/end times.</p></div></div>
+          <div class="step"><div class="n">3</div><div><h3>Convert &amp; download</h3><p>Press Convert and watch the progress bar. When it's done, preview the audio right on the page and download it. No account, no watermark, no waiting for an upload.</p></div></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Popular conversions</h2>
+        <p class="lead">Most people arrive with one specific format in mind. Pick yours — the converter is pre-set for it.</p>
+        <div class="linkcard">
+          <a class="linkrow" href="#/mp4-to-mp3" data-nav="mp4-to-mp3"><h3>MP4 to MP3</h3><p>The most common job: pull the soundtrack, song or voice track out of an MP4 video as an MP3.</p></a>
+          <a class="linkrow" href="#/mov-to-mp3" data-nav="mov-to-mp3"><h3>MOV to MP3</h3><p>iPhone and Mac recordings are MOV files. Turn lectures, voice memos and clips into MP3 you can listen to anywhere.</p></a>
+          <a class="linkrow" href="#/webm-to-mp3" data-nav="webm-to-mp3"><h3>WebM to MP3</h3><p>Screen recordings and browser captures are usually WebM. Extract the audio as MP3 in seconds.</p></a>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Choosing an output format</h2>
+        <p class="lead">All four formats come from the same extracted audio track — the difference is how much of it they keep, and how big the file gets.</p>
+        <div class="tablecard">
+          <table class="data">
+            <tr><th>Format</th><th>Type</th><th>Best for</th><th>Size, per minute*</th></tr>
+            <tr><td>MP3</td><td>Lossy</td><td>Everyday listening — plays on every device and player</td><td>≈ 1.4 MB at 192 kbps</td></tr>
+            <tr><td>WAV</td><td>Uncompressed</td><td>Editing and production, where nothing may be thrown away</td><td>≈ 10.6 MB (CD quality)</td></tr>
+            <tr><td>FLAC</td><td>Lossless</td><td>Archiving at full quality in roughly half of WAV's space</td><td>≈ 5–7 MB (CD quality)</td></tr>
+            <tr><td>AAC</td><td>Lossy</td><td>Compact files for phones; cleaner than MP3 at the same bitrate</td><td>≈ 1.4 MB at 192 kbps</td></tr>
+          </table>
+        </div>
+        <p class="srcnote">*Sizes are arithmetic, not estimates: bitrate × 60 seconds ÷ 8 (WAV/FLAC at 44.1 kHz, 16-bit stereo = 1,411 kbps before FLAC compression). Format behaviour per the FFmpeg documentation and the FLAC format specification. Checked November 29, 2026.</p>
+      </section>
+
+      <section class="block limits">
+        <h2>Accuracy and limits</h2>
+        <p><strong>The converter can't add quality that isn't there.</strong> It extracts the audio track already inside your video and re-encodes it. If the source audio is 128 kbps, a 320 kbps MP3 setting only makes a bigger file — match the bitrate to the source.</p>
+        <p><strong>Files up to 1 GB convert free.</strong> Conversion uses your device's memory and processor, so very large files work best on a desktop browser with the tab kept in front — browsers throttle background tabs, which slows conversion down.</p>
+        <p><strong>Most formats work; a few codecs don't.</strong> MP4, MOV, WebM, AVI and MKV are all read, but a small number of files use codecs that FFmpeg's web build doesn't include. If a file fails, MP4 input is the most reliable fallback.</p>
+        <p><strong>Speed depends on your device.</strong> There is no server doing the work for you — a recent laptop converts a song in seconds, an older phone takes longer. What you gain for that is that the file never leaves your hands.</p>
+      </section>
+
+      <section class="block">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>Is it really free?</summary><p>Yes. Single-file conversion is free and unlimited, for files up to 1&nbsp;GB. The free tier is supported by ads. Paid plans for batch conversion and very large files are on the way.</p></details>
+        <details class="faq"><summary>Are my files uploaded to a server?</summary><p>No. Conversion happens locally in your browser using FFmpeg.wasm. You can verify it yourself: load this page, go offline, and the converter still works.</p></details>
+        <details class="faq"><summary>Which formats are supported?</summary><p>Input: MP4, MOV, WebM, AVI, MKV and most other video formats FFmpeg understands. Output: MP3 (default), WAV, FLAC and AAC.</p></details>
+        <details class="faq"><summary>Will the audio quality match the video?</summary><p>The converter extracts the existing audio track — it can't add quality that isn't there. Choose 320&nbsp;kbps MP3, or WAV/FLAC, to keep everything the source has.</p></details>
+        <details class="faq"><summary>Can I convert just part of a video?</summary><p>Yes. Set a start and end time in the converter and only that section is extracted — handy for pulling one song or quote out of a long recording.</p></details>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ FORMAT PAGES ============ -->
+  <div class="view" id="view-mp4-to-mp3">
+    <div class="hero-band">
+      <div class="wrap hero-in solo">
+        <div>
+          <h1>MP4 to MP3 Converter</h1>
+          <p class="sub wide">Extract the audio from any MP4 video and save it as an MP3 — free, in your browser, with no upload and no signup.</p>
+          <div class="trust"><span><i class="dot"></i>Free &amp; unlimited</span><span><i class="dot"></i>Up to 1 GB per file</span><span><i class="dot"></i>128–320 kbps</span></div>
         </div>
       </div>
-      <div class="shell pricing-grid">
-        <article class="price-card featured">
-          <p class="plan-label">Available now</p>
-          <h2>Free</h2>
-          <p class="price"><strong>$0</strong><span>forever</span></p>
+    </div>
+    <div class="wrap tool-zone">
+      <div data-converter data-title="Drop your MP4 here" data-hint="MP4"></div>
+    </div>
+    <div class="narrow">
+      <section class="block prose" style="max-width:none">
+        <h2>About MP4 to MP3 conversion</h2>
+        <p>MP4 is the default format for phone videos, downloads and most editing software. Its audio track is usually AAC, which many players and older devices handle poorly. Converting to MP3 gives you a file that plays everywhere — car stereos, podcast apps, presentation software.</p>
+        <p>The converter above decodes the MP4 on your device and re-encodes only the audio. The picture is discarded, so the MP3 is a fraction of the video's size. For music, pick <strong>320 kbps</strong>; for speech, lectures and interviews, <strong>128 kbps</strong> is plenty and keeps files small.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="view" id="view-mov-to-mp3">
+    <div class="hero-band">
+      <div class="wrap hero-in solo">
+        <div>
+          <h1>MOV to MP3 Converter</h1>
+          <p class="sub wide">Turn iPhone, iPad and Mac MOV recordings into MP3 audio — free, in your browser, with no upload and no signup.</p>
+          <div class="trust"><span><i class="dot"></i>Free &amp; unlimited</span><span><i class="dot"></i>Up to 1 GB per file</span><span><i class="dot"></i>Works with iPhone recordings</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap tool-zone">
+      <div data-converter data-title="Drop your MOV here" data-hint="MOV"></div>
+    </div>
+    <div class="narrow">
+      <section class="block prose" style="max-width:none">
+        <h2>About MOV to MP3 conversion</h2>
+        <p>MOV is Apple's recording format: every video you shoot on an iPhone is one. MOV files are large and don't play nicely outside the Apple ecosystem. If you only need the sound — a lecture, an interview, a voice memo recorded as video — converting to MP3 shrinks it dramatically and makes it playable anywhere.</p>
+        <p>Drop the MOV file above and the audio is extracted locally on your device. Nothing is uploaded, which matters for personal recordings. For voice, <strong>128 kbps</strong> is the sweet spot; choose <strong>WAV</strong> instead if you plan to edit the audio afterwards.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="view" id="view-webm-to-mp3">
+    <div class="hero-band">
+      <div class="wrap hero-in solo">
+        <div>
+          <h1>WebM to MP3 Converter</h1>
+          <p class="sub wide">Extract MP3 audio from WebM screen recordings and browser captures — free, in your browser, with no upload and no signup.</p>
+          <div class="trust"><span><i class="dot"></i>Free &amp; unlimited</span><span><i class="dot"></i>Up to 1 GB per file</span><span><i class="dot"></i>Great for screen recordings</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap tool-zone">
+      <div data-converter data-title="Drop your WebM here" data-hint="WebM"></div>
+    </div>
+    <div class="narrow">
+      <section class="block prose" style="max-width:none">
+        <h2>About WebM to MP3 conversion</h2>
+        <p>WebM is what browsers and screen recorders produce — meeting captures, tutorials and clips saved from the web. Its Opus or Vorbis audio is high quality but unsupported by many audio players and editors. MP3 fixes that instantly.</p>
+        <p>The conversion runs on your device, so even long meeting recordings stay private. Use the start/end trim fields to pull out just the segment you need — one answer, one song, one quote — instead of converting the whole file.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ HOW TO ============ -->
+  <div class="view" id="view-how-to">
+    <div class="hero-band">
+      <div class="wrap hero-in solo">
+        <div>
+          <h1>How to convert video to audio</h1>
+          <p class="sub wide">Three steps, about as long as the video's audio takes to process on your device.</p>
+        </div>
+      </div>
+    </div>
+    <div class="narrow pagepad">
+      <div class="steps" style="margin-bottom:36px">
+        <div class="step"><div class="n">1</div><div><h3>Add your video</h3><p>Drag a video file (MP4, MOV, WebM, AVI, MKV) onto the converter on the homepage, or click to browse. The file stays on your device — you'll see its name, size and duration before anything happens.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>Pick format &amp; quality</h3><p>MP3 is right for most uses. Choose 320 kbps for music, 128 kbps for speech. Pick WAV or FLAC if you're editing the audio later and need it lossless. Optionally set start/end times to extract just one section.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>Convert &amp; download</h3><p>Press Convert and watch the progress bar. When it's done, preview the audio right on the page and download it. No account, no watermark, no waiting for an upload.</p></div></div>
+      </div>
+      <div class="prose" style="max-width:none">
+        <h3>Why local conversion is safer</h3>
+        <p>Server-based converters need your file on their machine, which means an upload, a wait, and a copy of your video sitting on someone else's disk under someone else's retention policy. This converter runs FFmpeg — the same engine most of those services use — compiled to WebAssembly so it executes in your browser tab. The privacy difference isn't a policy promise; it's architecture. There is no upload because there is nothing to upload to.</p>
+        <h3>Tips for better results</h3>
+        <p><strong>Match the bitrate to the source.</strong> A video with 128 kbps audio gains nothing from a 320 kbps MP3 setting — the file just gets bigger. <strong>Use trim for long files.</strong> Extracting a 3-minute section from a 2-hour recording is far faster than converting the whole thing. <strong>Keep the tab in front.</strong> Browsers throttle background tabs, which slows conversion.</p>
+        <p><a href="#/" data-nav="home">← Back to the converter</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PRICING ============ -->
+  <div class="view" id="view-pricing">
+    <div class="hero-band">
+      <div class="wrap hero-in solo">
+        <div>
+          <h1>Pricing</h1>
+          <p class="sub wide">Conversion is free — and stays free. Paid plans, when they launch, sell the things a browser tab can't do well: batch jobs, very large files and converting straight from a URL.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div style="text-align:center">
+        <div class="billing-toggle" role="group" aria-label="Billing period">
+          <button class="active" data-bill="monthly">Monthly</button>
+          <button data-bill="yearly">Yearly</button>
+        </div>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price"><span data-price-m="$0" data-price-y="$0">$0</span><small> forever</small></div>
+          <p class="pos">The full converter, for everyday files.</p>
           <ul>
             <li>Unlimited single-file conversions</li>
             <li>Files up to 1 GB</li>
             <li>MP3, WAV, FLAC and AAC output</li>
-            <li>128, 192 and 320 kbps MP3 presets</li>
-            <li>Optional start and end time</li>
-            <li>Preview and download</li>
-            <li>No account and no watermark</li>
+            <li>Bitrate presets up to 320 kbps</li>
+            <li>Trim start / end</li>
+            <li>No signup, no watermark</li>
+            <li>Ad-supported</li>
           </ul>
-          <a class="button button-primary" href="#/convert">Start converting</a>
-        </article>
-        <article class="price-card">
-          <p class="plan-label">Coming soon</p>
-          <h2>Pro</h2>
-          <p class="price"><strong>Price TBD</strong></p>
+          <a class="btn btn-primary" href="#/" data-nav="home">Start converting</a>
+        </div>
+        <div class="plan hot">
+          <h3>Pro <span class="badge">Most popular</span></h3>
+          <div class="price"><span data-price-m="$4.99" data-price-y="$39.99">$4.99</span><small data-period>/month</small></div>
+          <p class="pos">For people who convert in batches, every week.</p>
           <ul>
-            <li>Batch conversion</li>
-            <li>Larger browser-managed files</li>
-            <li>URL import</li>
-            <li>Saved presets and conversion history</li>
-            <li>Advertising-free interface</li>
+            <li>Everything in Free</li>
+            <li>Batch conversion — up to 20 files at once</li>
+            <li>Files up to 4 GB</li>
+            <li>Convert directly from a URL</li>
+            <li>No ads</li>
+            <li>Saved output presets</li>
+            <li>30-day conversion history</li>
           </ul>
-          <button class="button button-disabled" type="button" disabled aria-describedby="pro-plan-note">Not available for purchase</button>
-          <p id="pro-plan-note" class="small">Checkout will open only when these capabilities are live.</p>
-        </article>
-        <article class="price-card">
-          <p class="plan-label">Future direction</p>
-          <h2>Studio</h2>
-          <p class="price"><strong>Price TBD</strong></p>
+          <button class="btn btn-soon" disabled>Coming soon</button>
+        </div>
+        <div class="plan">
+          <h3>Studio</h3>
+          <div class="price"><span data-price-m="$9.99" data-price-y="$79.99">$9.99</span><small data-period>/month</small></div>
+          <p class="pos">For production work and very large files.</p>
           <ul>
-            <li>Cloud processing for very large files</li>
+            <li>Everything in Pro</li>
+            <li>Unlimited batch size</li>
+            <li>Cloud conversion for files up to 20 GB</li>
             <li>API access</li>
-            <li>Commercial licensing options</li>
+            <li>Commercial license</li>
             <li>Priority support</li>
           </ul>
-          <button class="button button-disabled" type="button" disabled aria-describedby="studio-plan-note">Not available for purchase</button>
-          <p id="studio-plan-note" class="small">No cloud upload is used by the current product.</p>
-        </article>
-      </div>
-      <div class="shell narrow prose-section">
-        <h2>What the free tier includes</h2>
-        <p>The free tier includes the complete core workflow: file selection, validation, local extraction, all four output formats, quality settings, trimming, preview and download. No payment method or account is required.</p>
-        <h2>Planned paid features</h2>
-        <p>Pro and Studio prices have not been set. The pages do not provide a checkout or charge users. If server-side processing is introduced later, its data flow and customer choices will be disclosed before use.</p>
-      </div>
-    </section>
-
-    <section class="view" id="view-legal" data-page="legal">
-      <div class="page-heading">
-        <div class="shell narrow">
-          <p class="eyebrow">Legal information</p>
-          <h1>Legal</h1>
-          <p>Read how Video to Audio handles media and site data, or review the terms that apply to the free converter.</p>
+          <button class="btn btn-soon" disabled>Coming soon</button>
         </div>
       </div>
-      <div class="shell narrow legal-index">
-        <article>
-          <h2>Privacy Policy</h2>
-          <p>Media conversion is performed locally in your browser. The policy also explains page analytics, advertising, CDN resources and contact messages.</p>
-          <a class="button button-secondary" href="#/privacy">Read privacy policy</a>
-        </article>
-        <article>
-          <h2>Terms of Use</h2>
-          <p>Review user-content rights, quality limits, reasonable use, availability and responsibility for keeping original files.</p>
-          <a class="button button-secondary" href="#/terms">Read terms of use</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="view" id="view-privacy" data-page="privacy">
-      <div class="shell narrow legal-copy">
-        <p class="eyebrow">Legal information</p>
-        <h1>Privacy Policy</h1>
-        <p><strong>Last updated:</strong> <time datetime="2026-12-06">December 6, 2026</time></p>
-        <h2>Your media files</h2>
-        <p><strong>Media files and generated audio are not uploaded by the converter.</strong> When you choose a video, the browser reads it locally, creates temporary in-memory data, extracts the audio and exposes the result through a temporary object URL for preview and download. No conversion upload endpoint or server-side conversion queue exists in this release.</p>
-        <p>Temporary file and result URLs are released when replaced, reset or when the page is closed. The converter does not write media, filenames, blobs or error stacks to local storage, IndexedDB, cookies or analytics events.</p>
-        <h2>Code and network requests</h2>
-        <p>The FFmpeg and WebAssembly engine is downloaded on first use from fixed-version public CDNs, including jsDelivr, unpkg and npmmirror. These requests necessarily disclose ordinary network metadata such as IP address, User-Agent and requested resource URL to the CDN and network operator. They do not contain the selected media file, its filename or the generated audio. A first conversion therefore requires network access even though media processing remains local.</p>
-        <h2>Site data</h2>
-        <p>Site hosting providers and CDN operators process the technical information needed to deliver pages and engine resources. If advertising is enabled in a future release, advertising providers may use cookies or similar technologies and may process device, referral and approximate-location information under their own policies. Advertising must not receive media bytes, media filenames or conversion results.</p>
-        <p>Contact messages are retained only as long as reasonably needed to respond to the request. You may ask us to delete a contact message by emailing <a href="mailto:support@videotoaudio.site">support@videotoaudio.site</a>, subject to legal record-keeping requirements.</p>
-        <h2>Your choices and rights</h2>
-        <p>You may block third-party engine requests using browser network controls, although the converter will then fail until an engine can load. You may clear temporary site data through your browser. To request information about or deletion of contact data, email the address above.</p>
-        <h2>Changes and complaints</h2>
-        <p>We will update this policy before a material change in media handling. Questions or complaints about this policy can be sent to <a href="mailto:support@videotoaudio.site">support@videotoaudio.site</a>.</p>
-      </div>
-    </section>
-
-    <section class="view" id="view-terms" data-page="terms">
-      <div class="shell narrow legal-copy">
-        <p class="eyebrow">Legal information</p>
-        <h1>Terms of Use</h1>
-        <p><strong>Last updated:</strong> <time datetime="2026-12-06">December 6, 2026</time></p>
-        <h2>The service</h2>
-        <p>Video to Audio provides a browser-based media conversion tool on an as-is basis. Browser support, available memory, codecs, speed and temporary service availability can vary. We do not guarantee uninterrupted access or that every media container and codec can be processed.</p>
-        <h2>Your content and permissions</h2>
-        <p>You are responsible for every file you convert. Only convert content you own or have permission to use. Extracting audio does not grant copyright, publicity, privacy or other rights. Do not use the service to infringe rights, distribute confidential recordings or facilitate unlawful activity.</p>
-        <h2>Quality and originals</h2>
-        <p>The converter re-encodes the source audio and cannot restore quality that is absent from the original. Keep your original file, check the preview and confirm that you have the necessary rights before using or distributing the result.</p>
-        <h2>Responsibility and liability</h2>
-        <p>You remain responsible for retaining originals, verifying outputs and complying with law. To the extent permitted by law, the free service is provided without warranties and we are not liable for indirect loss, lost profits or loss of data arising from its use. Nothing in these terms excludes liability that cannot lawfully be excluded.</p>
-        <h2>Changes and contact</h2>
-        <p>We may update these terms to reflect service or legal changes. Continued use after an update means you accept the revised terms. Questions, complaints and copyright notices may be sent to <a href="mailto:support@videotoaudio.site?subject=Video%20to%20Audio%20legal">support@videotoaudio.site</a>.</p>
-      </div>
-    </section>
-
-    <section class="view" id="view-contact" data-page="contact">
-      <div class="shell narrow legal-copy">
-        <p class="eyebrow">Support and feedback</p>
-        <h1>Contact</h1>
-        <p>Questions, conversion bug reports, format requests and copyright notices are welcome.</p>
-        <p class="contact-email"><a class="button button-primary" href="mailto:support@videotoaudio.site?subject=Video%20to%20Audio%20support">Email support</a></p>
-        <p class="contact-address">support@videotoaudio.site</p>
-        <div class="warning-box">
-          <strong>Please do not send video or audio files.</strong>
-          <p>The converter processes media locally, so support does not need—and cannot access—your original media.</p>
+    </div>
+    <div class="narrow">
+      <section class="block">
+        <h2>Compare the plans</h2>
+        <div class="tablecard">
+          <table class="data">
+            <tr><th>Feature</th><th>Free</th><th>Pro</th><th>Studio</th></tr>
+            <tr><td>Single-file conversion</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>MP3, WAV, FLAC, AAC output</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Bitrate up to 320 kbps &amp; trim</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Max file size</td><td>1 GB</td><td>4 GB</td><td>20 GB (cloud)</td></tr>
+            <tr><td>Batch conversion</td><td class="no">—</td><td>20 files</td><td>Unlimited</td></tr>
+            <tr><td>Convert from a URL</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>No ads</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Saved output presets</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Conversion history</td><td class="no">—</td><td>30 days</td><td>30 days</td></tr>
+            <tr><td>API access</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>Commercial license</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>Priority support</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          </table>
         </div>
-        <h2>Helpful troubleshooting details</h2>
-        <ul>
-          <li>Input extension and browser-reported MIME type</li>
-          <li>File size</li>
-          <li>Browser, operating system and device</li>
-          <li>Selected output format and trim values</li>
-          <li>A short error summary, excluding local file paths</li>
-          <li>Whether the issue can be reproduced</li>
-        </ul>
-        <p>We aim to respond to reasonable support requests within a few business days, but this is a target rather than an unconditional guarantee.</p>
-        <p><a class="text-link" href="#/how-to">View the conversion guide</a> · <a class="text-link" href="#/privacy">Read the privacy policy</a></p>
+      </section>
+
+      <section class="block">
+        <h2>A note on what you pay for</h2>
+        <p class="paynote">The free converter gives you the complete core job — every format, every bitrate, trimming, files up to 1 GB — and <strong>that part is free forever</strong>; it will not be reduced when the paid plans arrive. What Pro and Studio sell is capacity a browser tab can't offer: converting many files at once, files larger than a tab can hold in memory, and fetching a video straight from a URL.</p>
+        <p class="paynote">Checkout isn't open yet — the paid buttons above will go live when the plans launch. Yearly billing will be available at launch (Pro $39.99/year, Studio $79.99/year).</p>
+      </section>
+
+      <section class="block">
+        <h2>Pricing questions</h2>
+        <details class="faq"><summary>Is the free plan really free forever?</summary><p>Yes. The free tier needs no account, covers the full converter for single files up to 1 GB, and will not be reduced when paid plans arrive. It is supported by advertising.</p></details>
+        <details class="faq"><summary>Can I pay for Pro or Studio now?</summary><p>Not yet — checkout isn't open. The paid plans are in preparation, and the buttons on this page will go live when they launch. Nothing is charged in the meantime.</p></details>
+        <details class="faq"><summary>Why charge at all if conversion runs on my device?</summary><p>The paid features are the ones that can't run in a browser tab: batch queues, cloud conversion for files up to 20 GB, URL fetching and API access. Those need servers, and the plans pay for them — the free converter doesn't.</p></details>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <div class="view" id="view-about">
+    <div class="narrow pagepad">
+      <div class="prose" style="max-width:none">
+        <a class="backlink" href="#/" data-nav="home">← Converter</a>
+        <h2>About Video to Audio</h2>
+        <p>Video to Audio is a single-purpose tool: it takes the sound out of a video file and gives you a clean audio file. It exists because the common alternatives ask for too much — an upload of your personal video, an account, a watermark, or a subscription for a job your own device can do in seconds.</p>
+        <p>The converter is built on <strong>FFmpeg</strong>, the open-source audio/video engine used across the industry, compiled to WebAssembly so it runs inside your browser. That one design choice shapes everything else: no uploads, no queues, no file-size games on the free tier, and no copies of your videos on our side — there is no "our side" for file data at all.</p>
+        <p>The free tier is supported by advertising. Paid plans for batch conversion, very large files and URL conversion are in preparation; they add capacity, they don't take anything away from the free converter.</p>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="view" id="view-mp4-to-mp3" data-page="mp4-to-mp3">
-      <div class="page-heading"><div class="shell narrow"><p class="eyebrow">Format guide</p><h1>MP4 to MP3 Converter</h1><p>Extract the audio from an MP4 recording and download it as MP3, WAV, FLAC or AAC. Processing stays in your browser.</p></div></div>
-      <div class="shell converter-section" data-converter data-title="Choose an MP4 video"></div>
-    </section>
-
-    <section class="view" id="view-mov-to-mp3" data-page="mov-to-mp3">
-      <div class="page-heading"><div class="shell narrow"><p class="eyebrow">Format guide</p><h1>MOV to MP3 Converter</h1><p>Turn iPhone, iPad and Mac MOV recordings into downloadable audio without uploading the recording.</p></div></div>
-      <div class="shell converter-section" data-converter data-title="Choose a MOV video"></div>
-    </section>
-
-    <section class="view" id="view-webm-to-mp3" data-page="webm-to-mp3">
-      <div class="page-heading"><div class="shell narrow"><p class="eyebrow">Format guide</p><h1>WebM to MP3 Converter</h1><p>Extract audio from WebM screen recordings and browser captures, then preview and download it locally.</p></div></div>
-      <div class="shell converter-section" data-converter data-title="Choose a WebM video"></div>
-    </section>
-
-    <section class="view" id="view-how-to" data-page="how-to">
-      <div class="shell narrow legal-copy">
-        <p class="eyebrow">Guide</p>
-        <h1>How to convert video to audio</h1>
-        <ol class="guide-steps">
-          <li><h2>Choose the video</h2><p>Open the converter and select a local video. You will see its name and size immediately. Duration and resolution appear when the browser can read the metadata.</p></li>
-          <li><h2>Choose output settings</h2><p>Use MP3 for broadly compatible lossy audio, WAV for uncompressed editing files, FLAC for lossless compressed audio or AAC for compact Apple-platform output. MP3 and AAC accept 128, 192 or 320 kbps.</p></li>
-          <li><h2>Extract, preview and download</h2><p>Press Convert. The browser runs the media engine locally, shows progress when available, and enables preview and download after the audio track is extracted.</p></li>
-        </ol>
-        <h2>If conversion fails</h2>
-        <p>Check that the file is not empty and is within 1 GB. Try an MP4 with a common codec, remove invalid trim values, and retry. For engine-loading errors, check the network connection and retry because the code and WASM files need to load once. If memory is limited, use a desktop browser, a smaller file or a shorter trim range.</p>
-        <p><a class="button button-primary" href="#/convert">Open the converter</a></p>
+  <!-- ============ PRIVACY ============ -->
+  <div class="view" id="view-privacy">
+    <div class="narrow pagepad">
+      <div class="prose" style="max-width:none">
+        <a class="backlink" href="#/" data-nav="home">← Converter</a>
+        <h2>Privacy Policy</h2>
+        <p><strong>Last updated: November 27, 2026</strong></p>
+        <h3>Your files</h3>
+        <p><strong>Files you convert never leave your device.</strong> Conversion runs locally in your browser using WebAssembly. We operate no upload endpoint for conversion, receive no copy of your video or audio, and cannot view, store, or share file content. When you close the tab, the working copy in your browser's memory is gone.</p>
+        <h3>Data we do handle</h3>
+        <p><strong>Page analytics.</strong> Like most websites, we may use privacy-respecting analytics that record page views, browser type and approximate region. This data contains no file names or file content.</p>
+        <p><strong>Advertising.</strong> The free tier shows ads. Ad partners may set cookies or use similar technologies to serve and measure ads, governed by their own policies. Paid plans remove ads.</p>
+        <p><strong>Contact messages.</strong> If you email us, we keep your message and address only as long as needed to respond.</p>
+        <h3>What we never do</h3>
+        <p>We never sell personal data, never require an account for the free converter, and never add tracking to downloaded audio files.</p>
+        <h3>Changes</h3>
+        <p>If this policy changes in a way that affects how files are handled, we will say so plainly on this page before the change takes effect.</p>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="view" id="view-about" data-page="about">
-      <div class="shell narrow legal-copy">
-        <p class="eyebrow">About</p>
-        <h1>About Video to Audio</h1>
-        <p>Video to Audio is a focused static tool for extracting sound from video without requiring account creation or a server-side upload workflow.</p>
-        <p>FFmpeg is compiled to WebAssembly so that supported decoding and encoding can run in the browser tab. This keeps user media out of application upload endpoints while accepting that engine code must be downloaded from a CDN on first use.</p>
-        <p>The free release covers the complete single-file workflow. Batch processing, URL import and server-side handling for extremely large files are future product directions, not capabilities of the current converter.</p>
-        <p><a class="button button-primary" href="#/convert">Convert a video</a></p>
+  <!-- ============ TERMS ============ -->
+  <div class="view" id="view-terms">
+    <div class="narrow pagepad">
+      <div class="prose" style="max-width:none">
+        <a class="backlink" href="#/" data-nav="home">← Converter</a>
+        <h2>Terms of Use</h2>
+        <p><strong>Last updated: November 27, 2026</strong></p>
+        <h3>The service</h3>
+        <p>Video to Audio provides a browser-based tool that extracts audio from video files on your own device. The free tier is provided as-is, supported by advertising. Paid plans, when launched, will be governed by the terms shown at checkout.</p>
+        <h3>Your responsibility for content</h3>
+        <p>You are responsible for the files you convert. <strong>Only convert content you own or have the right to use.</strong> Extracting audio from copyrighted video (for example, music videos or films) for redistribution infringes the rights holder's copyright, whether or not the tool makes it easy. Because conversion happens entirely on your device, we never see your files — that does not transfer responsibility for them.</p>
+        <h3>Copyright holders</h3>
+        <p>Because no files pass through our servers, we hold no copies of user content and cannot remove files we never received. If you believe this site itself (its text or design) infringes your rights, contact us via the <a href="#/contact" data-nav="contact">contact page</a> and we will respond promptly.</p>
+        <h3>Availability &amp; liability</h3>
+        <p>Conversion quality and speed depend on your device and browser. We make no guarantee of uninterrupted availability, and to the extent permitted by law we are not liable for losses arising from use of the free tool. Keep your original files — the converter never modifies them, but your downloads are your responsibility.</p>
+        <h3>Acceptable use</h3>
+        <p>Do not attempt to disrupt the site, misrepresent the service, or use it to facilitate infringement. We may update these terms; continued use after an update means you accept the revised terms.</p>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <footer class="site-footer">
-    <div class="shell footer-grid">
+  <!-- ============ CONTACT ============ -->
+  <div class="view" id="view-contact">
+    <div class="narrow pagepad">
+      <div class="prose" style="max-width:none">
+        <a class="backlink" href="#/" data-nav="home">← Converter</a>
+        <h2>Contact</h2>
+        <p>Questions, bug reports, format requests and copyright notices are all welcome. The fastest route is email:</p>
+        <p style="font-size:1.1rem"><a href="mailto:support@videotoaudio.example?subject=Video%20to%20Audio%20feedback"><strong>support@videotoaudio.example</strong></a></p>
+        <p>When reporting a conversion problem, it helps to include: the input format (e.g. MKV), the file size, your browser and device, and what happened (error message or where it stopped). <strong>Please don't send the video file itself</strong> — the converter is designed so that we never need it.</p>
+        <h3>Common answers, before you write</h3>
+        <p><strong>A large file is slow or stops.</strong> Conversion uses your device's memory; very large files work best on a desktop browser with the tab kept in front. <strong>A format won't load.</strong> A small number of files use codecs FFmpeg's web build doesn't include — tell us the format and we'll note it. <strong>Feature requests.</strong> Batch conversion and URL conversion are already planned as Pro features.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footgrid">
       <div>
-        <a class="brand footer-brand" href="#/" data-route="home"><span class="brand-mark" aria-hidden="true">♪</span><span>Video to Audio</span></a>
-        <p>Browser-based video to audio extraction. Media files are not uploaded by the converter.</p>
+        <div class="fbrand"><span class="mark">♪</span>Video to Audio</div>
+        <p>Free in-browser video to audio conversion. Your files are processed on your device and are never uploaded.</p>
       </div>
-      <nav aria-label="Footer converter links"><h2>Converter</h2><a href="#/convert">Video to Audio</a><a href="#/mp4-to-mp3">MP4 to MP3</a><a href="#/mov-to-mp3">MOV to MP3</a><a href="#/webm-to-mp3">WebM to MP3</a><a href="#/how-to">How to</a></nav>
-      <nav aria-label="Footer legal links"><h2>Support &amp; legal</h2><a href="#/pricing">Pricing</a><a href="#/about">About</a><a href="#/legal">Legal</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/contact">Contact</a></nav>
-    </div>
-    <div class="shell footer-bottom">
-      <p>Only convert content you own or have permission to use.</p>
-      <p>Media processing is local; engine resources may still be downloaded from a CDN.</p>
-    </div>
-  </footer>
-
-  <template id="converter-template">
-    <div class="converter" novalidate>
-      <div class="upload-panel">
-        <label class="drop-zone" for="video-file">
-          <span class="upload-icon" aria-hidden="true">↑</span>
-          <strong class="upload-title"></strong>
-          <span class="upload-help">or choose a file — MP4, MOV, WebM, AVI, MKV · up to 1 GB · media is not uploaded</span>
-          <span class="file-button">Choose video</span>
-          <input id="video-file" class="file-input" type="file" accept="video/*,.mp4,.mov,.webm,.avi,.mkv,.m4v">
-        </label>
-        <div class="file-summary" hidden>
-          <strong class="file-name"></strong>
-          <ul class="file-meta">
-            <li class="file-size"></li><li class="file-type"></li><li class="file-duration"></li><li class="file-resolution"></li>
-          </ul>
-        </div>
+      <div>
+        <h4>Converter</h4>
+        <a href="#/" data-nav="home">Converter</a>
+        <a href="#/mp4-to-mp3" data-nav="mp4-to-mp3">MP4 to MP3</a>
+        <a href="#/mov-to-mp3" data-nav="mov-to-mp3">MOV to MP3</a>
+        <a href="#/webm-to-mp3" data-nav="webm-to-mp3">WebM to MP3</a>
+        <a href="#/how-to" data-nav="how-to">How-to</a>
       </div>
-
-      <div class="settings-panel">
-        <fieldset class="format-fieldset">
-          <legend>Output format</legend>
-          <div class="format-options">
-            <label><input type="radio" name="audio-format" value="mp3" checked><span>MP3</span></label>
-            <label><input type="radio" name="audio-format" value="wav"><span>WAV</span></label>
-            <label><input type="radio" name="audio-format" value="flac"><span>FLAC</span></label>
-            <label><input type="radio" name="audio-format" value="aac"><span>AAC</span></label>
-          </div>
-        </fieldset>
-        <div class="setting-field">
-          <label class="quality-label">Bitrate / quality</label>
-          <select class="quality-select">
-            <option value="128k">128 kbps — small speech file</option>
-            <option value="192k" selected>192 kbps — balanced</option>
-            <option value="320k">320 kbps — highest MP3/AAC setting</option>
-          </select>
-        </div>
-        <div class="trim-grid">
-          <div class="setting-field"><label>Start time <span>(optional, mm:ss)</span></label><input class="trim-start" type="text" inputmode="numeric" placeholder="0:00" pattern="[0-9:]*"></div>
-          <div class="setting-field"><label>End time <span>(optional, mm:ss)</span></label><input class="trim-end" type="text" inputmode="numeric" placeholder="End of file" pattern="[0-9:]*"></div>
-        </div>
-        <p class="conversion-note">The output cannot be higher quality than the audio already in the source video.</p>
-        <button class="button button-primary convert-button" type="button">Convert to MP3</button>
-
-        <section class="progress-panel" aria-live="polite" hidden>
-          <div class="progress-track" role="progressbar" aria-label="Conversion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span class="progress-bar"></span>
-          </div>
-          <p class="progress-status">Preparing conversion…</p>
-          <button class="button button-secondary cancel-button" type="button">Cancel conversion</button>
-        </section>
-
-        <section class="error-panel" role="alert" tabindex="-1" hidden>
-          <h2>Conversion could not finish</h2>
-          <p class="error-message"></p>
-          <div class="error-actions">
-            <button class="button button-primary retry-button" type="button">Retry conversion</button>
-            <button class="button button-secondary choose-again-button" type="button">Choose another file</button>
-          </div>
-          <p class="error-help">For codec errors, try an MP4 with a common audio codec or a smaller file. For engine-loading errors, check your connection before retrying. Do not send the media file to support.</p>
-        </section>
-
-        <section class="result-panel" aria-live="polite" hidden>
-          <h2>Your audio is ready</h2>
-          <p class="result-summary"></p>
-          <audio class="audio-preview" controls preload="metadata"></audio>
-          <div class="result-actions">
-            <a class="button button-primary download-button" download>Download audio</a>
-            <button class="button button-secondary reset-button" type="button">Convert another file</button>
-          </div>
-        </section>
+      <div>
+        <h4>Support &amp; legal</h4>
+        <a href="#/pricing" data-nav="pricing">Pricing</a>
+        <a href="#/about" data-nav="about">About</a>
+        <a href="#/privacy" data-nav="privacy">Privacy</a>
+        <a href="#/terms" data-nav="terms">Terms</a>
+        <a href="#/contact" data-nav="contact">Contact</a>
       </div>
     </div>
-  </template>
+    <p class="fineprint">Only convert content you own or have the right to use.</p>
+  </div>
+</footer>
+
+<!-- Converter template -->
+<template id="converter-tpl">
+  <div class="converter">
+    <div class="c-left">
+      <div class="drop" tabindex="0" role="button" aria-label="Choose a video file">
+        <div class="icon">↑</div>
+        <div class="big tpl-title">Drop your video here</div>
+        <div class="small">or click to browse — MP4, MOV, WebM, AVI, MKV · up to 1 GB · nothing is uploaded</div>
+        <div class="filepick" aria-hidden="true"><span class="filepick-btn">Choose file</span><span class="filepick-name">No file chosen</span></div>
+      </div>
+
+      <div class="fileinfo">
+        <div class="fname"></div>
+        <div class="meta">
+          <span class="m-size"></span><span class="m-type"></span><span class="m-dur"></span><span class="m-res"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-right">
+      <div class="readout">
+        <div class="ro-label">Duration</div>
+        <div class="bignum">–:––</div>
+        <div class="ro-outrow"><span class="ro-label">Output</span><span class="ro-out">MP3 · 192 kbps</span></div>
+      </div>
+
+      <div class="settings">
+        <div class="grid">
+          <div>
+            <label class="fl">Output format</label>
+            <div class="fmtrow">
+              <div class="fmt sel" data-fmt="mp3">MP3</div>
+              <div class="fmt" data-fmt="wav">WAV</div>
+              <div class="fmt" data-fmt="flac">FLAC</div>
+              <div class="fmt" data-fmt="aac">AAC</div>
+            </div>
+          </div>
+          <div class="bitrate-wrap">
+            <label class="fl" for="">Bitrate / quality</label>
+            <select class="bitrate">
+              <option value="128k">128 kbps — speech, small files</option>
+              <option value="192k" selected>192 kbps — balanced (recommended)</option>
+              <option value="320k">320 kbps — best quality</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl">Start time (optional, mm:ss)</label>
+            <input type="text" class="tstart" placeholder="0:00" inputmode="numeric" />
+          </div>
+          <div>
+            <label class="fl">End time (optional, mm:ss)</label>
+            <input type="text" class="tend" placeholder="end of file" inputmode="numeric" />
+          </div>
+        </div>
+        <div style="margin-top:18px"><button class="btn btn-primary btn-lg convert-btn">Convert to MP3</button></div>
+      </div>
+
+      <div class="progresswrap">
+        <div class="bar"><i></i></div>
+        <div class="pstatus">Preparing…</div>
+      </div>
+
+      <div class="notice warn nw"></div>
+      <div class="notice err ne"></div>
+
+      <div class="result">
+        <strong>Your audio is ready.</strong>
+        <audio controls class="preview"></audio>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary dl" download>Download audio</a>
+          <button class="btn btn-ghost again">Convert another file</button>
+        </div>
+        <div class="meta" style="margin-top:10px"><span class="r-size"></span><span class="r-fmt"></span></div>
+      </div>
+
+      <div class="privacy-note">Processed on your device with FFmpeg in your browser. Your file is never uploaded to a server — <a href="#/privacy" data-nav="privacy">how that works</a>.</div>
+    </div>
+  </div>
+</template>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Routing ---------- */
+  var routes = {"":"home","/":"home","/mp4-to-mp3":"mp4-to-mp3","/mov-to-mp3":"mov-to-mp3","/webm-to-mp3":"webm-to-mp3","/pricing":"pricing","/how-to":"how-to","/about":"about","/privacy":"privacy","/terms":"terms","/contact":"contact"};
+  function currentRoute(){
+    var h = location.hash.replace(/^#/,"");
+    return routes.hasOwnProperty(h) ? routes[h] : "home";
+  }
+  function render(){
+    var r = currentRoute();
+    var views = document.querySelectorAll(".view");
+    for (var i=0;i<views.length;i++){ views[i].classList.toggle("active", views[i].id === "view-"+r); }
+    var links = document.querySelectorAll("[data-nav]");
+    for (var j=0;j<links.length;j++){ if (links[j].classList.contains("nl")) links[j].classList.toggle("active", links[j].getAttribute("data-nav")===r); }
+    window.scrollTo(0,0);
+    document.title = titles[r] || titles.home;
+  }
+  var titles = {
+    "home":"Video to Audio — Free Video to MP3 Converter, No Upload",
+    "mp4-to-mp3":"MP4 to MP3 Converter — Free, In Your Browser",
+    "mov-to-mp3":"MOV to MP3 Converter — Free, In Your Browser",
+    "webm-to-mp3":"WebM to MP3 Converter — Free, In Your Browser",
+    "pricing":"Pricing — Video to Audio",
+    "how-to":"How to Convert Video to Audio — Video to Audio",
+    "about":"About — Video to Audio","privacy":"Privacy Policy — Video to Audio",
+    "terms":"Terms of Use — Video to Audio","contact":"Contact — Video to Audio"
+  };
+  window.addEventListener("hashchange", render);
+  /* Switch views on the click itself, not only on hashchange: some webviews
+     and shells swallow or delay hashchange, which made nav taps look dead.
+     Setting the hash too keeps the URL shareable and Back working. */
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    var link = (t && t.closest) ? t.closest("a[data-nav]") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.charAt(0) !== "#") return;
+    e.preventDefault();
+    if (location.hash !== href) { try { location.hash = href; } catch (err) {} }
+    render();
+  });
+  /* Hero call-to-action scrolls to the converter card on the same page. */
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    var sc = (t && t.closest) ? t.closest("[data-scroll]") : null;
+    if (!sc) return;
+    var target = document.querySelector(sc.getAttribute("data-scroll"));
+    if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  render();
+
+  /* ---------- Pricing billing toggle ---------- */
+  var billBtns = document.querySelectorAll("[data-bill]");
+  billBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      billBtns.forEach(function(x){ x.classList.toggle("active", x===b); });
+      var yearly = b.getAttribute("data-bill")==="yearly";
+      document.querySelectorAll("[data-price-m]").forEach(function(el){
+        el.textContent = yearly ? el.getAttribute("data-price-y") : el.getAttribute("data-price-m");
+      });
+      document.querySelectorAll("[data-period]").forEach(function(el){
+        el.textContent = yearly ? "/year" : "/month";
+      });
+    });
+  });
+
+  /* ---------- FFmpeg 0.12 (shared, lazy, mirror fallbacks) ----------
+     The previous build used @ffmpeg 0.11, whose core is multi-threaded and
+     requires SharedArrayBuffer — i.e. cross-origin isolation (COOP/COEP
+     headers this page is not served with). ff.load() rejected on every
+     ordinary browser, which surfaced as "the conversion engine failed to
+     load". The 0.12 single-thread core (@ffmpeg/core) needs no
+     SharedArrayBuffer, so it loads anywhere. Its core JS/WASM and worker are
+     fetched per-mirror and handed to the engine as same-origin blob URLs,
+     because a cross-origin worker script or WASM fetch is refused by some
+     browsers/webviews even when the CDN sends CORS headers. */
+  var ffmpeg = null, ffmpegReady = null;
+  var MIRRORS = [
+    { lib:"https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js",
+      worker:"https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js",
+      util:"https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/umd/index.js",
+      coreJS:"https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js",
+      coreWasm:"https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm" },
+    { lib:"https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js",
+      worker:"https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js",
+      util:"https://unpkg.com/@ffmpeg/util@0.12.2/dist/umd/index.js",
+      coreJS:"https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js",
+      coreWasm:"https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm" },
+    { lib:"https://registry.npmmirror.com/@ffmpeg/ffmpeg/0.12.15/files/dist/umd/ffmpeg.js",
+      worker:"https://registry.npmmirror.com/@ffmpeg/ffmpeg/0.12.15/files/dist/umd/814.ffmpeg.js",
+      util:"https://registry.npmmirror.com/@ffmpeg/util/0.12.2/files/dist/umd/index.js",
+      coreJS:"https://registry.npmmirror.com/@ffmpeg/core/0.12.10/files/dist/esm/ffmpeg-core.js",
+      coreWasm:"https://registry.npmmirror.com/@ffmpeg/core/0.12.10/files/dist/esm/ffmpeg-core.wasm" }
+  ];
+  function loadScript(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ reject(new Error("Failed to load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensureLibs(){
+    if (typeof FFmpegWASM !== "undefined" && typeof FFmpegUtil !== "undefined") return Promise.resolve();
+    var chain = Promise.reject(new Error("start"));
+    MIRRORS.forEach(function(m){
+      chain = chain.catch(function(){
+        var jobs = [];
+        if (typeof FFmpegWASM === "undefined") jobs.push(loadScript(m.lib));
+        if (typeof FFmpegUtil === "undefined") jobs.push(loadScript(m.util));
+        return Promise.all(jobs);
+      });
+    });
+    return chain.then(function(){
+      if (typeof FFmpegWASM === "undefined" || typeof FFmpegUtil === "undefined")
+        throw new Error("engine scripts unavailable");
+    });
+  }
+  function tryLoad(i){
+    if (i >= MIRRORS.length) return Promise.reject(new Error("The conversion engine could not be loaded from any mirror. Check your connection, then press Convert to try again."));
+    var m = MIRRORS[i];
+    var ff = new FFmpegWASM.FFmpeg();
+    var timer = setTimeout(function(){ try { ff.terminate(); } catch (e) {} }, 90000);
+    var toBlobURL = FFmpegUtil.toBlobURL;
+    return Promise.all([
+      toBlobURL(m.coreJS, "text/javascript"),
+      toBlobURL(m.coreWasm, "application/wasm"),
+      toBlobURL(m.worker, "text/javascript")
+    ]).then(function(urls){
+      return ff.load({ coreURL: urls[0], wasmURL: urls[1], classWorkerURL: urls[2] });
+    }).then(function(){
+      clearTimeout(timer); ffmpeg = ff; return ff;
+    }, function(){
+      clearTimeout(timer);
+      try { ff.terminate(); } catch (e) {}
+      return tryLoad(i + 1);
+    });
+  }
+  function loadFFmpeg(){
+    if (ffmpeg) return Promise.resolve(ffmpeg);
+    if (ffmpegReady) return ffmpegReady;
+    ffmpegReady = ensureLibs().then(function(){ return tryLoad(0); });
+    ffmpegReady.catch(function(){ ffmpegReady = null; });
+    return ffmpegReady;
+  }
+  /* Read the picked file in slices instead of one fetchFile() blob read:
+     a single read of a very large file can fail in memory-tight webviews. */
+  function readFileBytes(file){
+    var CHUNK = 32 * 1024 * 1024, out = new Uint8Array(file.size), off = 0, pos = 0;
+    function step(){
+      if (pos >= file.size) return Promise.resolve(out);
+      var end = Math.min(file.size, pos + CHUNK);
+      return file.slice(pos, end).arrayBuffer().then(function(buf){
+        out.set(new Uint8Array(buf), off); off += buf.byteLength; pos = end;
+        return step();
+      });
+    }
+    return step();
+  }
+
+  function fmtBytes(b){
+    if (b === 0) return "0 B";
+    var u=["B","KB","MB","GB"], i=Math.floor(Math.log(b)/Math.log(1024));
+    return (b/Math.pow(1024,i)).toFixed(i?1:0)+" "+u[i];
+  }
+  function fmtDur(s){
+    if (!isFinite(s)) return "";
+    s=Math.round(s); var m=Math.floor(s/60), ss=s%60, h=Math.floor(m/60);
+    if (h) return h+":"+String(m%60).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+    return m+":"+String(ss).padStart(2,"0");
+  }
+  function parseTime(v){
+    v=(v||"").trim(); if(!v) return null;
+    var parts=v.split(":").map(Number);
+    if (parts.some(isNaN)) return null;
+    return parts.reduce(function(a,n){return a*60+n;},0);
+  }
+
+  /* ---------- Converter instances ---------- */
+  var tpl = document.getElementById("converter-tpl");
+  document.querySelectorAll("[data-converter]").forEach(function(host){
+    try {
+      var node = tpl.content.cloneNode(true);
+      host.appendChild(node);
+      initConverter(host, host.getAttribute("data-hint") || "");
+    } catch (e) { /* one broken converter must never take down routing or the other converters */ }
+  });
+
+  function initConverter(root, hint){
+    var $ = function(s){ return root.querySelector(s); };
+    var drop=$(".drop"), info=$(".fileinfo"), settings=$(".settings"),
+        pw=$(".progresswrap"), bar=pw.querySelector("i"), pstatus=$(".pstatus"),
+        result=$(".result"), warn=$(".nw"), err=$(".ne"),
+        convertBtn=$(".convert-btn"), bitrateWrap=$(".bitrate-wrap"),
+        bignum=$(".bignum"), roOut=$(".ro-out"), bitrateSel=$(".bitrate");
+    if (hint) $(".tpl-title").textContent = "Drop your "+hint+" here";
+    var file=null, outFmt="mp3", outUrl=null, busy=false;
+
+    function showNotice(el,msg){ el.textContent=msg; el.classList.add("show"); }
+    function hideNotices(){ warn.classList.remove("show"); err.classList.remove("show"); }
+    function updateRo(){
+      if (!roOut) return;
+      var br = bitrateSel ? bitrateSel.value : "";
+      roOut.textContent = outFmt.toUpperCase() + ((outFmt==="wav"||outFmt==="flac") ? " · lossless" : " · " + br.replace("k"," kbps"));
+    }
+    if (bitrateSel) bitrateSel.addEventListener("change", updateRo);
+
+    function setFile(f){
+      hideNotices(); result.classList.remove("show"); pw.classList.remove("show");
+      if (!f) return;
+      if (f.size > 1024*1024*1024){
+        showNotice(err,"That file is "+fmtBytes(f.size)+". The free converter handles files up to 1 GB — larger files are a planned Pro/Studio feature.");
+        return;
+      }
+      file=f;
+      if (bignum) bignum.textContent = "–:––";
+      var pickName = $(".filepick-name"); if (pickName) pickName.textContent = f.name;
+      $(".fname").textContent = f.name;
+      $(".m-size").textContent = fmtBytes(f.size);
+      $(".m-type").textContent = (f.type || "video").toUpperCase();
+      $(".m-dur").textContent=""; $(".m-res").textContent="";
+      info.classList.add("show"); settings.classList.add("show");
+      /* Probe duration / dimensions locally */
+      var url=URL.createObjectURL(f), v=document.createElement("video");
+      v.preload="metadata"; v.muted=true; v.src=url;
+      v.onloadedmetadata=function(){
+        $(".m-dur").textContent = "Duration "+fmtDur(v.duration);
+        if (bignum) bignum.textContent = fmtDur(v.duration);
+        if (v.videoWidth) $(".m-res").textContent = v.videoWidth+"×"+v.videoHeight;
+        URL.revokeObjectURL(url);
+      };
+      v.onerror=function(){ URL.revokeObjectURL(url); };
+    }
+
+    /* No static file input in the markup: a native input renders its button
+       and "no file chosen" text in the browser's own language, which cannot
+       be restyled — so the visible picker here is custom English text, and
+       the real input is created on demand, clicked, and removed after use. */
+    function openPicker(){
+      var inp=document.createElement("input");
+      inp.type="file";
+      inp.accept="video/*,.mkv,.avi,.mov,.mp4,.webm";
+      inp.style.display="none";
+      inp.addEventListener("change", function(){
+        if (inp.files && inp.files[0]) setFile(inp.files[0]);
+        if (inp.parentNode) inp.parentNode.removeChild(inp);
+      });
+      document.body.appendChild(inp);
+      inp.click();
+    }
+    drop.addEventListener("click", function(){ openPicker(); });
+    drop.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openPicker(); }});
+    ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("drag"); }); });
+    ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("drag"); }); });
+    drop.addEventListener("drop", function(e){ var f=e.dataTransfer.files && e.dataTransfer.files[0]; if(f) setFile(f); });
+
+    root.querySelectorAll(".fmt").forEach(function(el){
+      el.addEventListener("click", function(){
+        root.querySelectorAll(".fmt").forEach(function(x){ x.classList.remove("sel"); });
+        el.classList.add("sel"); outFmt=el.getAttribute("data-fmt");
+        bitrateWrap.style.display = (outFmt==="wav"||outFmt==="flac") ? "none" : "";
+        convertBtn.textContent = "Convert to "+outFmt.toUpperCase();
+        updateRo();
+      });
+    });
+
+    $(".again").addEventListener("click", function(){
+      result.classList.remove("show"); file=null; info.classList.remove("show"); settings.classList.remove("show"); hideNotices();
+      var pickNameReset = $(".filepick-name"); if (pickNameReset) pickNameReset.textContent = "No file chosen";
+      if (bignum) bignum.textContent = "–:––";
+      updateRo();
+    });
+
+    convertBtn.addEventListener("click", function(){
+      if (!file || busy) return;
+      busy=true; hideNotices(); result.classList.remove("show");
+      convertBtn.disabled=true; convertBtn.textContent="Converting…";
+      pw.classList.add("show"); bar.style.width="2%"; pstatus.textContent="Loading the conversion engine (first time only, ~30 MB)…";
+
+      var ext = (file.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g,"") || "mp4";
+      var inName = "input."+ext;
+      var outExt = outFmt==="aac" ? "m4a" : outFmt;
+      var outName = "output."+outExt;
+      var base = file.name.replace(/\.[^.]+$/,"") || "audio";
+
+      var onProgress = null;
+      loadFFmpeg().then(function(ff){
+        pstatus.textContent="Reading file…";
+        onProgress = function(p){
+          if (p && p.progress>0 && p.progress<=1){ bar.style.width=Math.max(3,Math.round(p.progress*100))+"%"; pstatus.textContent="Converting… "+Math.round(p.progress*100)+"%"; }
+        };
+        ff.on("progress", onProgress);
+        return readFileBytes(file).then(function(data){
+          return ff.writeFile(inName, data);
+        }).then(function(){
+          var args=[];
+          var st=parseTime($(".tstart").value), en=parseTime($(".tend").value);
+          if (st!==null) args.push("-ss", String(st));
+          args.push("-i", inName);
+          if (en!==null && st!==null && en>st) args.push("-t", String(en-st));
+          else if (en!==null && st===null) args.push("-t", String(en));
+          args.push("-vn");
+          var br=$(".bitrate").value;
+          if (outFmt==="mp3") args.push("-codec:a","libmp3lame","-b:a",br);
+          else if (outFmt==="wav") args.push("-codec:a","pcm_s16le");
+          else if (outFmt==="flac") args.push("-codec:a","flac");
+          else args.push("-codec:a","aac","-b:a",br);
+          args.push(outName);
+          pstatus.textContent="Converting on your device…";
+          return ff.exec(args);
+        }).then(function(code){
+          if (code !== 0) throw new Error("FFmpeg could not extract audio from this file (exit "+code+"). The file may use a codec the web engine doesn't include — MP4 input works best.");
+          return ff.readFile(outName);
+        }).then(function(data){
+          var mime = outFmt==="mp3" ? "audio/mpeg" : outFmt==="wav" ? "audio/wav" : outFmt==="flac" ? "audio/flac" : "audio/mp4";
+          var blob=new Blob([data.buffer], {type:mime});
+          if (outUrl) URL.revokeObjectURL(outUrl);
+          outUrl=URL.createObjectURL(blob);
+          var dl=$(".dl"); dl.href=outUrl; dl.setAttribute("download", base+"."+outExt);
+          $(".preview").src=outUrl;
+          $(".r-size").textContent="Output "+fmtBytes(blob.size);
+          $(".r-fmt").textContent=outFmt.toUpperCase()+(outFmt==="mp3"||outFmt==="aac" ? " · "+$(".bitrate").value.replace("k"," kbps") : " · lossless");
+          if (roOut) roOut.textContent = outFmt.toUpperCase() + " · " + fmtBytes(blob.size);
+          bar.style.width="100%"; pstatus.textContent="Done.";
+          result.classList.add("show");
+          ff.deleteFile(inName).catch(function(){});
+          ff.deleteFile(outName).catch(function(){});
+        });
+      }).catch(function(e){
+        showNotice(err, "Conversion failed: " + (e && e.message ? e.message : "something went wrong. Very large files and some MKV/AVI codecs can exceed what a browser tab can handle — try a smaller file or MP4 input."));
+      }).finally(function(){
+        if (ffmpeg && onProgress){ try { ffmpeg.off("progress", onProgress); } catch (e) {} }
+        busy=false; convertBtn.disabled=false; convertBtn.textContent="Convert to "+outFmt.toUpperCase();
+      });
+    });
+  }
+
+  render();
+})();
+</script>
 </body>
 </html>
