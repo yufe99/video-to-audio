@@ -22,7 +22,7 @@ const requiredPages = [
   ["legal", "legal"],
   ["contact", "contact"]
 ];
-const requiredRoutes = ["", "convert", "pricing", "legal", "privacy", "terms", "contact"];
+const requiredRoutes = [""]; // hash views are not real pages; sitemap lists only the homepage until real routes exist
 const failures = [];
 
 function read(relativePath) {
@@ -88,6 +88,7 @@ check(/<urlset\b/i.test(sitemap) && /<\/urlset>/i.test(sitemap), "sitemap.xml mu
 for (const route of requiredRoutes) {
   check(hasRoute(sitemap, route), `sitemap.xml is missing the required route: ${route || "home"}`);
 }
+check(!/<loc>[^<]*#/.test(sitemap), "sitemap.xml must not list hash URLs");
 
 const version = packageJson.version || "unknown";
 const result = failures.length === 0 ? "PASS" : "FAIL";
