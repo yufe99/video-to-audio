@@ -40,7 +40,7 @@
     },
     pricing: {
       title: "Pricing — Free Video to Audio Converter",
-      description: "Convert one video to audio free in your browser. Compare the free plan and planned premium features for batch conversion, larger files and URL imports.",
+      description: "Convert one video to audio free in your browser, supported by advertising. No paid plan or checkout — MP3, WAV, FLAC and AAC extraction is included.",
       canonical: "https://videotoaudio.site/#/pricing"
     },
     legal: {
