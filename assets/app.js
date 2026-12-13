@@ -3,27 +3,25 @@
 (function () {
   const MAX_FILE_SIZE = 1024 * 1024 * 1024;
   const SUPPORTED_EXTENSIONS = ["mp4", "mov", "webm", "avi", "mkv", "m4v", "mpeg", "mpg", "3gp", "ogv"];
+  // The @ffmpeg/ffmpeg UMD library and its worker chunk are vendored
+  // same-origin under assets/ffmpeg/ (see the README there): passing a CDN
+  // classWorkerURL forces a module worker where importScripts() is
+  // unavailable, and the UMD chunk's import fallback is a webpack stub, so
+  // the engine could never load. Only the core JS/WASM come from CDNs, and
+  // they must be the UMD build for the classic worker's importScripts().
+  const LIB_URL = "assets/ffmpeg/ffmpeg.js";
   const MIRRORS = [
     {
-      lib: "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js",
-      worker: "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js",
-      util: "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/umd/index.js",
-      coreJS: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js",
-      coreWasm: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm"
+      coreJS: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js",
+      coreWasm: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm"
     },
     {
-      lib: "https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js",
-      worker: "https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js",
-      util: "https://unpkg.com/@ffmpeg/util@0.12.2/dist/umd/index.js",
-      coreJS: "https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js",
-      coreWasm: "https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm"
+      coreJS: "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js",
+      coreWasm: "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm"
     },
     {
-      lib: "https://registry.npmmirror.com/@ffmpeg/ffmpeg/0.12.15/files/dist/umd/ffmpeg.js",
-      worker: "https://registry.npmmirror.com/@ffmpeg/ffmpeg/0.12.15/files/dist/umd/814.ffmpeg.js",
-      util: "https://registry.npmmirror.com/@ffmpeg/util/0.12.2/files/dist/umd/index.js",
-      coreJS: "https://registry.npmmirror.com/@ffmpeg/core/0.12.10/files/dist/esm/ffmpeg-core.js",
-      coreWasm: "https://registry.npmmirror.com/@ffmpeg/core/0.12.10/files/dist/esm/ffmpeg-core.wasm"
+      coreJS: "https://registry.npmmirror.com/@ffmpeg/core/0.12.10/files/dist/umd/ffmpeg-core.js",
+      coreWasm: "https://registry.npmmirror.com/@ffmpeg/core/0.12.10/files/dist/umd/ffmpeg-core.wasm"
     }
   ];
 
@@ -40,7 +38,7 @@
     },
     pricing: {
       title: "Pricing — Free Video to Audio Converter",
-      description: "Convert one video to audio free in your browser, supported by advertising. No paid plan or checkout — MP3, WAV, FLAC and AAC extraction is included.",
+      description: "Convert one video to audio free in your browser. No paid plan or checkout today — MP3, WAV, FLAC and AAC extraction is included.",
       canonical: "https://videotoaudio.site/#/pricing"
     },
     legal: {
@@ -120,7 +118,7 @@
     if (!/^\d{1,2}(:\d{1,2}){1,2}$/.test(clean)) return undefined;
     const parts = clean.split(":").map(Number);
     if (parts.some((part) => !Number.isFinite(part) || part < 0)) return undefined;
-    if (parts.slice(0, -1).some((part) => part > 59)) return undefined;
+    if (parts.slice(1).some((part) => part > 59)) return undefined;
     return parts.reduce((total, part) => total * 60 + part, 0);
   }
 
@@ -143,25 +141,31 @@
       script.async = true;
       script.onload = () => resolve();
       script.onerror = () => reject(new Error("A media engine resource could not be loaded."));
+      setTimeout(() => reject(new Error("A media engine resource timed out while loading.")), 30000);
       document.head.appendChild(script);
     });
   }
 
   async function ensureLibraryScripts() {
-    if (window.FFmpegWASM && window.FFmpegUtil) return;
-    let lastError;
-    for (const mirror of MIRRORS) {
-      try {
-        const jobs = [];
-        if (!window.FFmpegWASM) jobs.push(loadScript(mirror.lib));
-        if (!window.FFmpegUtil) jobs.push(loadScript(mirror.util));
-        await Promise.all(jobs);
-        if (window.FFmpegWASM && window.FFmpegUtil) return;
-      } catch (error) {
-        lastError = error;
-      }
+    if (window.FFmpegWASM) return;
+    await loadScript(LIB_URL);
+    if (!window.FFmpegWASM) throw new Error("The media engine scripts are unavailable.");
+  }
+
+  // Local replacement for @ffmpeg/util's toBlobURL: the published UMD build
+  // of @ffmpeg/util@0.12.2 throws "exports is not defined" in browsers, so
+  // the converter must not depend on it.
+  async function toBlobURL(url, mimeType) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 180000);
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error(`Engine resource failed to load (${response.status}).`);
+      const blob = new Blob([await response.arrayBuffer()], { type: mimeType });
+      return URL.createObjectURL(blob);
+    } finally {
+      clearTimeout(timer);
     }
-    throw lastError || new Error("The media engine scripts are unavailable.");
   }
 
   async function createEngine() {
@@ -172,11 +176,17 @@
       try {
         candidate = new window.FFmpegWASM.FFmpeg();
         const urls = await Promise.all([
-          window.FFmpegUtil.toBlobURL(mirror.coreJS, "text/javascript"),
-          window.FFmpegUtil.toBlobURL(mirror.coreWasm, "application/wasm"),
-          window.FFmpegUtil.toBlobURL(mirror.worker, "text/javascript")
+          toBlobURL(mirror.coreJS, "text/javascript"),
+          toBlobURL(mirror.coreWasm, "application/wasm")
         ]);
-        await candidate.load({ coreURL: urls[0], wasmURL: urls[1], classWorkerURL: urls[2] });
+        // No classWorkerURL option: the vendored library spawns its
+        // classic worker chunk same-origin. Time out instead of hanging
+        // forever if the worker fails to start.
+        await Promise.race([
+          candidate.load({ coreURL: urls[0], wasmURL: urls[1] }),
+          new Promise((_, reject) => setTimeout(
+            () => reject(new Error("The media engine timed out while loading.")), 120000))
+        ]);
         ffmpegInstance = candidate;
         return candidate;
       } catch (error) {
@@ -230,7 +240,7 @@
     window.scrollTo(0, 0);
   }
 
-  function buildConverter(host) {
+  function buildConverter(host, index) {
     const template = document.getElementById("converter-template");
     const fragment = template.content.cloneNode(true);
     host.appendChild(fragment);
@@ -262,6 +272,16 @@
     const resetButton = root.querySelector(".reset-button");
     const title = root.querySelector(".upload-title");
     title.textContent = host.dataset.title || "Choose a video";
+    // The template is cloned once per view; ids and radio-group names must
+    // be unique per converter or labels activate the first view's file
+    // input and only the last view keeps a checked output format.
+    const suffix = (host.closest(".view") && host.closest(".view").dataset.page) || String(index || 0);
+    input.id = `video-file-${suffix}`;
+    drop.setAttribute("for", input.id);
+    root.querySelectorAll('input[type="radio"]').forEach((radio) => {
+      radio.name = `audio-format-${suffix}`;
+      radio.checked = radio.value === "mp3";
+    });
     preview.setAttribute("aria-label", "Converted audio preview");
 
     let selectedFile = null;
@@ -271,11 +291,11 @@
     let objectUrl = null;
 
     function releaseOutput() {
-      if (outputUrl) URL.revokeObjectURL(outputUrl);
-      outputUrl = null;
       preview.removeAttribute("src");
       preview.load();
       download.removeAttribute("href");
+      if (outputUrl) URL.revokeObjectURL(outputUrl);
+      outputUrl = null;
     }
 
     function releaseMetadataUrl() {
@@ -364,7 +384,8 @@
     }
 
     function selectedFormat() {
-      return root.querySelector('input[name="audio-format"]:checked').value;
+      const checked = root.querySelector('input[type="radio"]:checked');
+      return checked ? checked.value : "mp3";
     }
 
     function outputDetails(format) {
@@ -405,10 +426,10 @@
         showError(validationError);
         return;
       }
+      const format = selectedFormat();
       busy = true;
       cancelled = false;
       const generation = engineGeneration;
-      const format = selectedFormat();
       const details = outputDetails(format);
       const inputExtension = extensionOf(selectedFile) || "mp4";
       const inputName = `input.${inputExtension}`;
@@ -455,7 +476,7 @@
         if (exitCode !== 0) throw new Error("The browser engine could not read an audio track from this file. The video may be damaged, may have no audio, or may use an unsupported codec.");
         const output = await ff.readFile(outputName);
         if (!output || !output.length) throw new Error("No audio track was found in this video. Choose a video that contains audio.");
-        const blob = new Blob([output.buffer], { type: details.mime });
+        const blob = new Blob([output], { type: details.mime });
         outputUrl = URL.createObjectURL(blob);
         download.href = outputUrl;
         download.download = `${baseName}.${details.extension}`;
@@ -501,9 +522,11 @@
       const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
       if (file) setFile(file);
     });
-    root.querySelectorAll('input[name="audio-format"]').forEach((radio) => radio.addEventListener("change", () => {
+    root.querySelectorAll('input[type="radio"]').forEach((radio) => radio.addEventListener("change", () => {
       const format = selectedFormat();
       const lossless = format === "wav" || format === "flac";
+      const qualityField = quality.closest(".setting-field");
+      if (qualityField) qualityField.hidden = lossless;
       quality.hidden = lossless;
       qualityLabel.hidden = lossless;
       convertButton.textContent = `Convert to ${format.toUpperCase()}`;
