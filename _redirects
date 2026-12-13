@@ -1,0 +1,9 @@
+# Hash-routed single page: send clean paths to their views.
+/pricing /#/pricing 302
+/convert /#/convert 302
+/mp4-to-mp3 /#/mp4-to-mp3 302
+/mov-to-mp3 /#/mov-to-mp3 302
+/webm-to-mp3 /#/webm-to-mp3 302
+/privacy /#/privacy 302
+/terms /#/terms 302
+/contact /#/contact 302
