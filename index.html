@@ -6,11 +6,12 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0b5fff">
   <title>Video to Audio — Free Video to MP3 Converter, No Upload</title>
-  <meta id="meta-description" name="description" content="Convert video to audio in your browser. Extract MP3, WAV, FLAC or AAC from MP4, MOV, WebM, AVI and MKV. Free, no signup, files never leave your device.">
+  <meta id="meta-description" name="description" content="Convert video to audio in your browser. Extract MP3 from MP4, MOV, WebM, AVI and MKV free — 5 conversions a month, no signup, files never leave your device. Pro adds WAV, FLAC, AAC, 320 kbps, batch and trimming.">
   <link id="canonical-link" rel="canonical" href="https://videotoaudio.site/">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/styles.css">
   <script defer src="assets/app.js"></script>
+  <script defer src="assets/account.js?v=20261213-account-panel"></script>
 <script defer data-domain="videotoaudio.site" src="https://plausible.shipsolo.io/js/script.js"></script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlidtry5so");</script>
 <script type="application/ld+json">
@@ -23,7 +24,7 @@
       "name": "Is it really free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Single-file conversion is free and unlimited, for files up to 1 GB. There is no checkout or paid plan to buy today — everything on this page is included in the free converter."
+        "text": "The Free plan includes 5 conversions a month, single files up to 10 minutes, MP3 at 128 kbps, with no signup. Pro Monthly is $4.99/month (200 conversions, files up to 1 hour, MP3 up to 320 kbps plus WAV, FLAC and AAC, batch 5, trimming) and Pro Yearly is $39/year (unlimited conversions, files up to 3 hours, batch 10)."
       }
     },
     {
@@ -39,7 +40,7 @@
       "name": "Which formats are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Input: MP4, MOV, WebM, AVI, MKV and most other video formats FFmpeg understands. Output: MP3 (default), WAV, FLAC and AAC."
+        "text": "Input: MP4, MOV, WebM, AVI, MKV and most other video formats FFmpeg understands. Output: MP3 on the Free plan; Pro adds WAV, FLAC and AAC."
       }
     },
     {
@@ -47,7 +48,7 @@
       "name": "Will the audio quality match the video?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The converter extracts the existing audio track — it can't add quality that isn't there. Choose 320 kbps MP3, or WAV/FLAC, to keep everything the source has."
+        "text": "The converter extracts the existing audio track — it can't add quality that isn't there. On Pro, choose 320 kbps MP3, or WAV/FLAC, to keep everything the source has. The Free plan exports MP3 at 128 kbps."
       }
     },
     {
@@ -55,7 +56,7 @@
       "name": "Can I convert just part of a video?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Set a start and end time in the converter and only that section is extracted — handy for pulling one song or quote out of a long recording."
+        "text": "Yes, on Pro. Set a start and end time in the converter and only that section is extracted — handy for pulling one song or quote out of a long recording."
       }
     }
   ]
@@ -77,6 +78,7 @@
         <a href="#/legal" data-route="legal">Legal</a>
         <a href="#/contact" data-route="contact">Contact</a>
       </nav>
+      <div id="account-area"></div>
     </div>
   </header>
 
@@ -90,12 +92,12 @@
             <p class="hero-copy">Extract the soundtrack from MP4, MOV, WebM, AVI and MKV files. Create MP3, WAV, FLAC or AAC audio without uploading your video to a conversion server.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#/convert">Convert a video</a>
-              <a class="text-link" href="#/pricing">See what the free converter includes</a>
+              <a class="text-link" href="#/pricing">See Free and Pro plans</a>
             </div>
             <ul class="trust-list" aria-label="Service benefits">
               <li>Media stays in your browser</li>
-              <li>No signup or watermark</li>
-              <li>Free single files up to 1 GB</li>
+              <li>5 free conversions a month, no signup</li>
+              <li>No watermark on any plan</li>
             </ul>
           </div>
           <div class="hero-card" aria-label="Conversion workflow">
@@ -120,10 +122,10 @@
         <div class="feature-grid">
           <article><h3>Private by design</h3><p>Your video never travels over the network. Close the tab and nothing remains anywhere — there is no server copy to delete.</p></article>
           <article><h3>Zero upload, zero waiting</h3><p>Conversion starts the moment you pick a file. There is no upload progress bar and no queue, because there is no server involved at all.</p></article>
-          <article><h3>No size games</h3><p>Because the work happens on your device, single files up to 1 GB convert free, as many times as you like.</p></article>
-          <article><h3>Full quality control</h3><p>MP3 up to 320 kbps for music, WAV or FLAC when you need lossless audio for editing, AAC for compact files.</p></article>
-          <article><h3>Trim to the part you need</h3><p>Set a start and end time and only that section is extracted — handy for pulling one song or quote out of a long recording.</p></article>
-          <article><h3>No signup, no watermark</h3><p>The converter is open the moment the page loads. Nothing to register, and nothing is stamped onto your audio.</p></article>
+          <article><h3>Honest limits</h3><p>Free covers 5 conversions a month with single files up to 10 minutes. Pro raises that to 200 conversions a month (Monthly) or unlimited (Yearly), with files up to 1–3 hours.</p></article>
+          <article><h3>Full quality control on Pro</h3><p>Free exports MP3 at 128 kbps. Pro adds MP3 up to 320 kbps for music, WAV or FLAC when you need lossless audio for editing, and AAC for compact files.</p></article>
+          <article><h3>Trim to the part you need</h3><p>On Pro, set a start and end time and only that section is extracted — handy for pulling one song or quote out of a long recording.</p></article>
+          <article><h3>No signup to start, no watermark</h3><p>The free converter is open the moment the page loads — nothing to register, and nothing is stamped onto your audio on any plan.</p></article>
         </div>
       </div>
 
@@ -134,8 +136,8 @@
         </div>
         <ol class="steps-grid">
           <li><span class="step-number">1</span><h3>Add your video</h3><p>Drag a video file (MP4, MOV, WebM, AVI, MKV) onto the converter above, or use the file picker. You'll see its name, size and duration before anything happens.</p></li>
-          <li><span class="step-number">2</span><h3>Pick format &amp; quality</h3><p>MP3 is right for most uses — 320 kbps for music, 128 kbps for speech. Choose WAV or FLAC if you're editing the audio later and need it lossless. Optionally set start/end times.</p></li>
-          <li><span class="step-number">3</span><h3>Convert &amp; download</h3><p>Press Convert and watch the progress bar. When it's done, preview the audio right on the page and download it. No account, no watermark, no waiting for an upload.</p></li>
+          <li><span class="step-number">2</span><h3>Pick format &amp; quality</h3><p>Free exports MP3 at 128 kbps — right for speech and everyday listening. On Pro, pick 320 kbps for music, or WAV/FLAC if you're editing the audio later and need it lossless, and optionally set start/end times.</p></li>
+          <li><span class="step-number">3</span><h3>Convert &amp; download</h3><p>Press Convert and watch the progress bar. When it's done, preview the audio right on the page and download it. No watermark, no waiting for an upload.</p></li>
         </ol>
         <p class="popular-conversions"><strong>Popular conversions:</strong> <a href="#/mp4-to-mp3">MP4 to MP3</a> · <a href="#/mov-to-mp3">MOV to MP3</a> · <a href="#/webm-to-mp3">WebM to MP3</a> — most people arrive with one specific format in mind; pick yours and the converter is pre-set for it.</p>
       </div>
@@ -157,7 +159,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note">*Sizes are arithmetic, not estimates: bitrate × 60 seconds ÷ 8 (WAV/FLAC at 44.1 kHz, 16-bit stereo = 1,411 kbps before FLAC compression). Format behaviour per the FFmpeg documentation and the FLAC format specification. Checked November 29, 2026.</p>
+        <p class="table-note">MP3 at 128 kbps is included in the Free plan; 192/320 kbps and WAV, FLAC and AAC output are Pro features. *Sizes are arithmetic, not estimates: bitrate × 60 seconds ÷ 8 (WAV/FLAC at 44.1 kHz, 16-bit stereo = 1,411 kbps before FLAC compression). Format behaviour per the FFmpeg documentation and the FLAC format specification. Checked November 29, 2026.</p>
       </div>
 
       <div class="shell content-section">
@@ -167,7 +169,7 @@
         </div>
         <div class="prose-columns">
           <p><strong>The converter can't add quality that isn't there.</strong> It extracts the audio track already inside your video and re-encodes it. If the source audio is 128 kbps, a 320 kbps MP3 setting only makes a bigger file — match the bitrate to the source.</p>
-          <p><strong>Files up to 1 GB convert free.</strong> Conversion uses your device's memory and processor, so very large files work best on a desktop browser with the tab kept in front — browsers throttle background tabs, which slows conversion down.</p>
+          <p><strong>Plan limits are about length, not upload size.</strong> Free covers single files up to 10 minutes; Pro Monthly up to 1 hour and Pro Yearly up to 3 hours (files up to 1 GB). Conversion uses your device's memory and processor, so very large files work best on a desktop browser with the tab kept in front — browsers throttle background tabs, which slows conversion down.</p>
           <p><strong>Most formats work; a few codecs don't.</strong> MP4, MOV, WebM, AVI and MKV are all read, but a small number of files use codecs that FFmpeg's web build doesn't include. If a file fails, MP4 input is the most reliable fallback.</p>
           <p><strong>Speed depends on your device.</strong> There is no server doing the work for you — a recent laptop converts a song in seconds, an older phone takes longer. What you gain for that is that the file never leaves your hands.</p>
         </div>
@@ -179,12 +181,67 @@
           <h2>Frequently asked questions</h2>
         </div>
         <div class="faq-list">
-          <article><h3>Is it really free?</h3><p>Yes. Single-file conversion is free and unlimited, for files up to 1 GB. There is no checkout or paid plan to buy today — everything on this page is included in the free converter.</p></article>
+          <article><h3>Is it really free?</h3><p>The Free plan includes 5 conversions a month, single files up to 10 minutes, MP3 at 128 kbps, with no signup. Pro Monthly is $4.99/month (200 conversions, files up to 1 hour, MP3 up to 320 kbps plus WAV, FLAC and AAC, batch 5, trimming) and Pro Yearly is $39/year (unlimited conversions, files up to 3 hours, batch 10).</p></article>
           <article><h3>Are my files uploaded to a server?</h3><p>No. Conversion happens locally in your browser using FFmpeg.wasm. The engine code downloads once from a CDN on first use; after that first load, you can go offline and keep converting in the same tab.</p></article>
-          <article><h3>Which formats are supported?</h3><p>Input: MP4, MOV, WebM, AVI, MKV and most other video formats FFmpeg understands. Output: MP3 (default), WAV, FLAC and AAC.</p></article>
-          <article><h3>Will the audio quality match the video?</h3><p>The converter extracts the existing audio track — it can't add quality that isn't there. Choose 320 kbps MP3, or WAV/FLAC, to keep everything the source has.</p></article>
-          <article><h3>Can I convert just part of a video?</h3><p>Yes. Set a start and end time in the converter and only that section is extracted — handy for pulling one song or quote out of a long recording.</p></article>
+          <article><h3>Which formats are supported?</h3><p>Input: MP4, MOV, WebM, AVI, MKV and most other video formats FFmpeg understands. Output: MP3 on the Free plan; Pro adds WAV, FLAC and AAC.</p></article>
+          <article><h3>Will the audio quality match the video?</h3><p>The converter extracts the existing audio track — it can't add quality that isn't there. On Pro, choose 320 kbps MP3, or WAV/FLAC, to keep everything the source has. The Free plan exports MP3 at 128 kbps.</p></article>
+          <article><h3>Can I convert just part of a video?</h3><p>Yes, on Pro. Set a start and end time in the converter and only that section is extracted — handy for pulling one song or quote out of a long recording.</p></article>
         </div>
+      </div>
+
+      <div class="shell content-section" id="home-pricing">
+        <div class="section-heading">
+          <p class="eyebrow">Pricing</p>
+          <h2>Free to start, Pro when you convert often</h2>
+          <p>Every plan converts locally in your browser. Free covers occasional clips; Pro removes the monthly cap and unlocks long files, lossless formats, batch conversion and trimming.</p>
+        </div>
+        <div class="pricing-grid">
+        <article class="price-card">
+          <p class="plan-label">Free</p>
+          <h2>Free</h2>
+          <p class="price"><strong>$0</strong><span>no account needed</span></p>
+          <ul>
+            <li>5 conversions a month</li>
+            <li>Single file up to 10 minutes</li>
+            <li>MP3 at 128 kbps</li>
+            <li>One file at a time</li>
+            <li>Preview and download</li>
+            <li>No watermark</li>
+          </ul>
+          <a class="button button-secondary" href="#/convert">Start converting</a>
+        </article>
+        <article class="price-card">
+          <p class="plan-label">Pro Monthly</p>
+          <h2>Pro Monthly</h2>
+          <p class="price"><strong>$4.99</strong><span>/ month</span></p>
+          <ul>
+            <li>200 conversions a month</li>
+            <li>Single file up to 1 hour</li>
+            <li>MP3 up to 320 kbps, plus WAV, FLAC and AAC</li>
+            <li>Batch up to 5 files</li>
+            <li>Trim start and end time</li>
+            <li>No watermark</li>
+          </ul>
+          <button type="button" class="button button-primary" data-checkout-plan="monthly" disabled>Monthly — Coming soon</button>
+        </article>
+        <article class="price-card featured">
+          <p class="plan-label">Best value −35%</p>
+          <h2>Pro Yearly</h2>
+          <p class="price"><strong>$39</strong><span>/ year</span></p>
+          <ul>
+            <li>Unlimited conversions</li>
+            <li>Single file up to 3 hours</li>
+            <li>MP3 up to 320 kbps, plus WAV, FLAC and AAC</li>
+            <li>Batch up to 10 files</li>
+            <li>Trim start and end time</li>
+            <li>No watermark</li>
+          </ul>
+          <p class="small">About $3.25/month, billed yearly.</p>
+          <button type="button" class="button button-primary" data-checkout-plan="yearly" disabled>Yearly — Coming soon</button>
+        </article>
+      </div>
+      <p class="pay-notice" role="status"></p>
+      <p class="pricing-note">Conversion always runs in your browser — your files are never uploaded, on any plan. Pro is for people who convert regularly, need long files, lossless formats or batches. Cancel anytime; Pro stays active until the end of the paid period.</p>
       </div>
 
       <div class="shell content-section">
@@ -208,7 +265,7 @@
         <div class="notice-card">
           <h2>Before you convert</h2>
           <ul>
-            <li>Free conversion supports one file at a time, up to 1 GB.</li>
+            <li>Free: 5 conversions a month, one file at a time, single files up to 10 minutes, MP3 at 128 kbps. Pro raises the limits — see <a href="#/pricing">pricing</a>.</li>
             <li>The browser engine can decode most MP4, MOV, WebM, AVI and MKV media, but proprietary or damaged codecs may fail.</li>
             <li>Keep the tab visible for faster processing; background tabs may be throttled by the browser.</li>
             <li>Output quality cannot exceed the quality of the source audio.</li>
@@ -220,33 +277,67 @@
     <section class="view" id="view-pricing" data-page="pricing">
       <div class="page-heading">
         <div class="shell narrow">
-          <p class="eyebrow">Free converter</p>
+          <p class="eyebrow">Pricing</p>
           <h1>Pricing</h1>
-          <p>The complete single-file converter is free. There is no paid plan or checkout today — everything the converter does is included.</p>
+          <p>Free covers occasional clips with no signup. Pro is for regular conversion: more conversions, long files, lossless formats, batch and trimming. Conversion always runs in your browser — files are never uploaded, on any plan.</p>
         </div>
       </div>
-      <div class="shell pricing-grid">
-        <article class="price-card featured">
-          <p class="plan-label">Available now</p>
+      <div class="shell">
+        <div class="pricing-grid">
+        <article class="price-card">
+          <p class="plan-label">Free</p>
           <h2>Free</h2>
           <p class="price"><strong>$0</strong><span>no account needed</span></p>
           <ul>
-            <li>Unlimited single-file conversions</li>
-            <li>Files up to 1 GB</li>
-            <li>MP3, WAV, FLAC and AAC output</li>
-            <li>128, 192 and 320 kbps MP3 presets</li>
-            <li>Optional start and end time</li>
+            <li>5 conversions a month</li>
+            <li>Single file up to 10 minutes</li>
+            <li>MP3 at 128 kbps</li>
+            <li>One file at a time</li>
             <li>Preview and download</li>
-            <li>No account and no watermark</li>
+            <li>No watermark</li>
           </ul>
-          <a class="button button-primary" href="#/convert">Start converting</a>
+          <a class="button button-secondary" href="#/convert">Start converting</a>
+        </article>
+        <article class="price-card">
+          <p class="plan-label">Pro Monthly</p>
+          <h2>Pro Monthly</h2>
+          <p class="price"><strong>$4.99</strong><span>/ month</span></p>
+          <ul>
+            <li>200 conversions a month</li>
+            <li>Single file up to 1 hour</li>
+            <li>MP3 up to 320 kbps, plus WAV, FLAC and AAC</li>
+            <li>Batch up to 5 files</li>
+            <li>Trim start and end time</li>
+            <li>No watermark</li>
+          </ul>
+          <button type="button" class="button button-primary" data-checkout-plan="monthly" disabled>Monthly — Coming soon</button>
+        </article>
+        <article class="price-card featured">
+          <p class="plan-label">Best value −35%</p>
+          <h2>Pro Yearly</h2>
+          <p class="price"><strong>$39</strong><span>/ year</span></p>
+          <ul>
+            <li>Unlimited conversions</li>
+            <li>Single file up to 3 hours</li>
+            <li>MP3 up to 320 kbps, plus WAV, FLAC and AAC</li>
+            <li>Batch up to 10 files</li>
+            <li>Trim start and end time</li>
+            <li>No watermark</li>
+          </ul>
+          <p class="small">About $3.25/month, billed yearly.</p>
+          <button type="button" class="button button-primary" data-checkout-plan="yearly" disabled>Yearly — Coming soon</button>
         </article>
       </div>
+      <p class="pay-notice" role="status"></p>
+      <p class="pricing-note">Conversion always runs in your browser — your files are never uploaded, on any plan. Pro is for people who convert regularly, need long files, lossless formats or batches. Cancel anytime; Pro stays active until the end of the paid period.</p>
+      </div>
       <div class="shell narrow prose-section">
-        <h2>What the free tier includes</h2>
-        <p>The free tier includes the complete core workflow: file selection, validation, local extraction, all four output formats, quality settings, trimming, preview and download. No payment method or account is required.</p>
-        <h2>How the free converter is supported</h2>
-        <p>Conversion runs on your device, so there is no server bill to pass on. There is currently no advertising, no checkout and nothing to buy. If advertising or paid features are ever added, that will be stated plainly first — and the core free converter will stay free.</p>
+        <h2>Which plan fits you?</h2>
+        <p>Converting a clip now and then? Stay on Free — 5 conversions a month, files up to 10 minutes, MP3 at 128 kbps, no account needed. Converting every week, working with recordings up to an hour, or needing WAV/FLAC for editing? Pro Monthly ($4.99/month) covers 200 conversions a month with batch 5 and trimming. Converting constantly or working with multi-hour recordings? Pro Yearly ($39/year, about $3.25/month) removes the conversion cap, takes single files up to 3 hours and batches of 10 — it is the best value if you convert regularly.</p>
+        <h2>How billing works</h2>
+        <p>Pro is a subscription billed monthly or yearly through our payment provider. Sign in with Google, choose a plan above, and Pro activates on your account; your plan, expiry date and monthly usage are shown when you click your account avatar. Cancel anytime — Pro stays active until the end of the paid period. See the <a href="#/refund">refund policy</a> for the 14-day refund terms.</p>
+        <h2>What counts as a conversion?</h2>
+        <p>Each file you convert counts once, including each file in a batch. A conversion that fails or is cancelled is not counted. Free usage without an account is counted in your browser; signed-in usage is counted on your account so the limits follow you.</p>
       </div>
     </section>
 
@@ -255,7 +346,7 @@
         <div class="shell narrow">
           <p class="eyebrow">Legal information</p>
           <h1>Legal</h1>
-          <p>Read how Video to Audio handles media and site data, or review the terms that apply to the free converter.</p>
+          <p>Read how Video to Audio handles media, account and payment data, or review the terms and refund policy that apply to the converter and Pro plans.</p>
         </div>
       </div>
       <div class="shell narrow legal-index">
@@ -266,8 +357,13 @@
         </article>
         <article>
           <h2>Terms of Use</h2>
-          <p>Review user-content rights, quality limits, reasonable use, availability and responsibility for keeping original files.</p>
+          <p>Review user-content rights, plan limits, billing, breach and termination, and responsibility for keeping original files.</p>
           <a class="button button-secondary" href="#/terms">Read terms of use</a>
+        </article>
+        <article>
+          <h2>Refund Policy</h2>
+          <p>Pro subscriptions come with a 14-day refund window. Read how refunds, renewals and duplicate charges are handled.</p>
+          <a class="button button-secondary" href="#/refund">Read refund policy</a>
         </article>
       </div>
     </section>
@@ -276,17 +372,22 @@
       <div class="shell narrow legal-copy">
         <p class="eyebrow">Legal information</p>
         <h1>Privacy Policy</h1>
-        <p><strong>Last updated:</strong> <time datetime="2026-12-06">December 6, 2026</time></p>
+        <p><strong>Last updated:</strong> <time datetime="2026-12-13">December 13, 2026</time></p>
         <h2>Your media files</h2>
         <p><strong>Media files and generated audio are not uploaded by the converter.</strong> When you choose a video, the browser reads it locally, creates temporary in-memory data, extracts the audio and exposes the result through a temporary object URL for preview and download. No conversion upload endpoint or server-side conversion queue exists in this release.</p>
         <p>Temporary file and result URLs are released when replaced, reset or when the page is closed. The converter does not write media, filenames, blobs or error stacks to local storage, IndexedDB, cookies or analytics events.</p>
         <h2>Code and network requests</h2>
         <p>The FFmpeg and WebAssembly engine is downloaded on first use from fixed-version public CDNs, including jsDelivr, unpkg and npmmirror. These requests necessarily disclose ordinary network metadata such as IP address, User-Agent and requested resource URL to the CDN and network operator. They do not contain the selected media file, its filename or the generated audio. A first conversion therefore requires network access even though media processing remains local.</p>
+        <h2>Account and payment data</h2>
+        <p>If you sign in with Google, we store your name, email address and avatar URL, your plan (Free, Pro Monthly or Pro Yearly), its expiry date, and your monthly conversion count, so the plan limits work. A signed session cookie keeps you signed in for up to 30 days. We do not receive or store your Google password.</p>
+        <p>Pro subscriptions are billed by our payment provider, Waffo, which processes your payment details under its own privacy policy. We receive the subscription status, plan and period dates needed to activate Pro on your account — never your full card number. Your media files are not shared with Google or Waffo; conversion stays in your browser on every plan.</p>
+        <p>Without an account, the Free plan's monthly conversion count is stored only in your browser's local storage and is never sent to us. Clearing site data resets it.</p>
         <h2>Site data</h2>
-        <p>Site hosting providers and CDN operators process the technical information needed to deliver pages and engine resources. If advertising is enabled in a future release, advertising providers may use cookies or similar technologies and may process device, referral and approximate-location information under their own policies. Advertising must not receive media bytes, media filenames or conversion results.</p>
+        <p>Site hosting providers and CDN operators process the technical information needed to deliver pages and engine resources. We use privacy-respecting page analytics (Plausible) and session analytics (Microsoft Clarity) to understand aggregate usage; they must not receive media bytes, media filenames or conversion results.</p>
         <p>Contact messages are retained only as long as reasonably needed to respond to the request. You may ask us to delete a contact message by emailing <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a>, subject to legal record-keeping requirements.</p>
-        <h2>Your choices and rights</h2>
-        <p>You may block third-party engine requests using browser network controls, although the converter will then fail until an engine can load. You may clear temporary site data through your browser. To request information about or deletion of contact data, email the address above.</p>
+        <h2>Your data rights</h2>
+        <p>You may request access to, export of, correction of, or deletion of your account data (name, email, plan and usage records) at any time by emailing <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a> from the address on your account. We will respond within a reasonable time and delete the account record unless we must keep part of it for legal, tax or fraud-prevention reasons, in which case we will tell you what is kept and why. Because media is processed locally, there is no server copy of your files for us to access, export or delete.</p>
+        <p>You may block third-party engine requests using browser network controls, although the converter will then fail until an engine can load. You may clear temporary site data, including the guest conversion counter, through your browser.</p>
         <h2>Changes and complaints</h2>
         <p>We will update this policy before a material change in media handling. Questions or complaints about this policy can be sent to <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a>.</p>
       </div>
@@ -296,17 +397,36 @@
       <div class="shell narrow legal-copy">
         <p class="eyebrow">Legal information</p>
         <h1>Terms of Use</h1>
-        <p><strong>Last updated:</strong> <time datetime="2026-12-06">December 6, 2026</time></p>
+        <p><strong>Last updated:</strong> <time datetime="2026-12-13">December 13, 2026</time></p>
         <h2>The service</h2>
         <p>Video to Audio provides a browser-based media conversion tool on an as-is basis. Browser support, available memory, codecs, speed and temporary service availability can vary. We do not guarantee uninterrupted access or that every media container and codec can be processed.</p>
         <h2>Your content and permissions</h2>
         <p>You are responsible for every file you convert. Only convert content you own or have permission to use. Extracting audio does not grant copyright, publicity, privacy or other rights. Do not use the service to infringe rights, distribute confidential recordings or facilitate unlawful activity.</p>
         <h2>Quality and originals</h2>
         <p>The converter re-encodes the source audio and cannot restore quality that is absent from the original. Keep your original file, check the preview and confirm that you have the necessary rights before using or distributing the result.</p>
+        <h2>Plans, limits and billing</h2>
+        <p>The Free plan includes 5 conversions a month, single files up to 10 minutes, MP3 output at 128 kbps and one file at a time. Pro Monthly ($4.99/month) includes 200 conversions a month, single files up to 1 hour, MP3 up to 320 kbps plus WAV, FLAC and AAC output, batches of up to 5 files and trimming. Pro Yearly ($39/year) includes unlimited conversions, single files up to 3 hours, the same formats, batches of up to 10 files and trimming. Each converted file counts once, including each file in a batch; failed or cancelled conversions are not counted. Monthly allowances reset each calendar month and do not roll over.</p>
+        <p>Pro is a subscription that renews automatically at the end of each paid period until cancelled. You may cancel anytime; Pro remains active until the end of the paid period and no further charges are made. Prices may change for future periods with notice on this site; a price change never applies retroactively to a period already paid. Refunds are governed by the <a href="#/refund">refund policy</a>.</p>
+        <h2>Breach and termination</h2>
+        <p>We may suspend or terminate your account and Pro access if you materially breach these terms — for example by converting content you have no right to use, attempting to circumvent plan limits or payment, abusing the service or its infrastructure, or using it for unlawful activity. Where the breach can be cured, we will give reasonable notice and a chance to cure before terminating, except where immediate suspension is needed to protect the service, other users or third-party rights. If we terminate for material breach, amounts already paid for the current period are not refunded, except where the law requires otherwise. You may stop using the service and request account deletion at any time (see the privacy policy); deleting your account ends Pro access, so cancel the subscription first if you do not want it to renew.</p>
         <h2>Responsibility and liability</h2>
-        <p>You remain responsible for retaining originals, verifying outputs and complying with law. To the extent permitted by law, the free service is provided without warranties and we are not liable for indirect loss, lost profits or loss of data arising from its use. Nothing in these terms excludes liability that cannot lawfully be excluded.</p>
+        <p>You remain responsible for retaining originals, verifying outputs and complying with law. To the extent permitted by law, the service is provided without warranties and we are not liable for indirect loss, lost profits or loss of data arising from its use. Nothing in these terms excludes liability that cannot lawfully be excluded.</p>
         <h2>Changes and contact</h2>
         <p>We may update these terms to reflect service or legal changes. Continued use after an update means you accept the revised terms. Questions, complaints and copyright notices may be sent to <a href="mailto:hello@videotoaudio.site?subject=Video%20to%20Audio%20legal">hello@videotoaudio.site</a>.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-refund" data-page="refund">
+      <div class="shell narrow legal-copy">
+        <p class="eyebrow">Legal information</p>
+        <h1>Refund Policy</h1>
+        <p><strong>Last updated:</strong> <time datetime="2026-12-13">December 13, 2026</time></p>
+        <h2>14-day refunds</h2>
+        <p>If Pro is not right for you, email <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a> within 14 days of a Pro Monthly or Pro Yearly purchase and we will refund that purchase in full. For a yearly plan refunded after the first 14 days, we refund the unused whole months on a pro-rata basis on request. Monthly renewals are refundable within 14 days of the renewal charge on the same terms.</p>
+        <h2>Service failures and duplicate charges</h2>
+        <p>Conversions that fail or are cancelled are not counted against your allowance. If a service failure on our side prevents you from using Pro you paid for, contact us and we will extend your plan or refund the affected period. Duplicate or erroneous charges are always refunded in full.</p>
+        <h2>How refunds are paid</h2>
+        <p>Approved refunds go back to the original payment method through our payment provider, typically within 5–10 business days depending on your bank. When a purchase is refunded, Pro access for that purchase ends. This policy does not limit any refund or withdrawal rights you have under applicable consumer law.</p>
       </div>
     </section>
 
@@ -356,11 +476,11 @@
         <h1>How to convert video to audio</h1>
         <ol class="guide-steps">
           <li><h2>Choose the video</h2><p>Open the converter and select a local video. You will see its name and size immediately. Duration and resolution appear when the browser can read the metadata.</p></li>
-          <li><h2>Choose output settings</h2><p>Use MP3 for broadly compatible lossy audio, WAV for uncompressed editing files, FLAC for lossless compressed audio or AAC for compact Apple-platform output. MP3 and AAC accept 128, 192 or 320 kbps.</p></li>
+          <li><h2>Choose output settings</h2><p>The Free plan exports MP3 at 128 kbps. On Pro, use MP3 up to 320 kbps for broadly compatible lossy audio, WAV for uncompressed editing files, FLAC for lossless compressed audio or AAC for compact Apple-platform output, and optionally trim the start and end.</p></li>
           <li><h2>Extract, preview and download</h2><p>Press Convert. The browser runs the media engine locally, shows progress when available, and enables preview and download after the audio track is extracted.</p></li>
         </ol>
         <h2>If conversion fails</h2>
-        <p>Check that the file is not empty and is within 1 GB. Try an MP4 with a common codec, remove invalid trim values, and retry. For engine-loading errors, check the network connection and retry because the code and WASM files need to load once. If memory is limited, use a desktop browser, a smaller file or a shorter trim range.</p>
+        <p>Check that the file is not empty, is within 1 GB, and is within your plan's single-file length (Free 10 minutes, Pro Monthly 1 hour, Pro Yearly 3 hours). Try an MP4 with a common codec, remove invalid trim values, and retry. For engine-loading errors, check the network connection and retry because the code and WASM files need to load once. If memory is limited, use a desktop browser, a smaller file or a shorter trim range.</p>
         <p><a class="button button-primary" href="#/convert">Open the converter</a></p>
       </div>
     </section>
@@ -371,7 +491,7 @@
         <h1>About Video to Audio</h1>
         <p>Video to Audio is a focused static tool for extracting sound from video without requiring account creation or a server-side upload workflow.</p>
         <p>FFmpeg is compiled to WebAssembly so that supported decoding and encoding can run in the browser tab. This keeps user media out of application upload endpoints while accepting that engine code must be downloaded from a CDN on first use.</p>
-        <p>The free release covers the complete single-file workflow. Batch processing, URL import and server-side handling for extremely large files are future product directions, not capabilities of the current converter.</p>
+        <p>The Free plan covers 5 conversions a month with single files up to 10 minutes in MP3. Pro adds higher or unlimited conversion allowances, longer files, WAV/FLAC/AAC output, batch conversion and trimming — still entirely in your browser.</p>
         <p><a class="button button-primary" href="#/convert">Convert a video</a></p>
       </div>
     </section>
@@ -386,7 +506,7 @@
       </div>
       <nav aria-label="Footer converter links"><h2>Converter</h2><a href="#/convert">Video to Audio</a><a href="#/mp4-to-mp3">MP4 to MP3</a><a href="#/mov-to-mp3">MOV to MP3</a><a href="#/webm-to-mp3">WebM to MP3</a><a href="#/how-to">How to</a></nav>
       <nav aria-label="Footer related tools"><h2>Related tool</h2><a href="https://videocompressor.cc/">Video Compressor — shrink a video file</a></nav>
-      <nav aria-label="Footer legal links"><h2>Support &amp; legal</h2><a href="#/pricing">Pricing</a><a href="#/about">About</a><a href="#/legal">Legal</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/contact">Contact</a></nav>
+      <nav aria-label="Footer legal links"><h2>Support &amp; legal</h2><a href="#/pricing">Pricing</a><a href="#/about">About</a><a href="#/legal">Legal</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/refund">Refunds</a><a href="#/contact">Contact</a></nav>
     </div>
     <div class="shell footer-bottom">
       <p>Only convert content you own or have permission to use.</p>
@@ -401,6 +521,7 @@
           <span class="upload-icon" aria-hidden="true">↑</span>
           <strong class="upload-title"></strong>
           <span class="upload-help">or choose a file — MP4, MOV, WebM, AVI, MKV · up to 1 GB · media is not uploaded</span>
+          <span class="upload-plan"></span>
           <span class="file-button">Choose video</span>
           <input id="video-file" class="file-input" type="file" accept="video/*,.mp4,.mov,.webm,.avi,.mkv,.m4v">
         </label>
@@ -435,6 +556,7 @@
           <div class="setting-field"><label>End time <span>(optional, mm:ss)</span></label><input class="trim-end" type="text" inputmode="numeric" placeholder="End of file" pattern="[0-9:]*"></div>
         </div>
         <p class="conversion-note">The output cannot be higher quality than the audio already in the source video.</p>
+        <p class="plan-note" role="status"></p>
         <button class="button button-primary convert-button" type="button">Convert to MP3</button>
 
         <section class="progress-panel" aria-live="polite" hidden>
@@ -463,6 +585,7 @@
             <a class="button button-primary download-button" download>Download audio</a>
             <button class="button button-secondary reset-button" type="button">Convert another file</button>
           </div>
+          <ul class="batch-results" hidden></ul>
         </section>
       </div>
     </div>
