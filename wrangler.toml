@@ -8,7 +8,9 @@ compatibility_date = "2026-12-01"
 # Waffo dual mode: "test" until owner verification passes, then "prod".
 # test needs WAFFO_TEST_PRIVATE_KEY (secret) + WAFFO_TEST_STORE_ID (var);
 # prod needs WAFFO_PRIVATE_KEY (secret) + WAFFO_STORE_ID (var).
-WAFFO_ENVIRONMENT = "test"
+WAFFO_ENVIRONMENT = "prod"
+WAFFO_STORE_ID = "STO_4EeqKOzVndqygWj87UiHDd"
+GOOGLE_CLIENT_ID = "1001028322938-rufo0btopnfvuuh95ggd5e2d6bqdluvv.apps.googleusercontent.com"
 WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
 
 # Secrets (set on the Pages project, never in this file):
