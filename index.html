@@ -113,6 +113,59 @@
 
       <div class="shell converter-section" data-converter data-title="Drop your video here"></div>
 
+      <div class="shell content-section" id="home-conversion-guide">
+        <div class="section-heading">
+          <p class="eyebrow">Using the converter above</p>
+          <h2>How to extract audio from video on this page</h2>
+        </div>
+
+        <section>
+          <h3>1. The short answer</h3>
+          <p>Drop an MP4, MOV, WebM, AVI or MKV onto the converter above — or press <strong>Choose video</strong> — leave the output format on MP3, and press <strong>Convert to MP3</strong>. This video to audio converter reads the file in your browser, discards the video track and encodes the audio track as MP3; the media is never uploaded to a conversion server. When the run finishes you can listen to the result right on the page and then download it. On Pro the same tool also exports WAV, FLAC and AAC, raises MP3 to 320 kbps and trims the start and end before converting.</p>
+        </section>
+
+        <section>
+          <h3>2. Before and after: one MP4 through the video to mp3 converter</h3>
+          <p>The same conversion, as input and output, so you can see what actually changes.</p>
+          <div class="table-wrap">
+            <table class="format-table">
+              <thead><tr><th scope="col"> </th><th scope="col">Input — your MP4</th><th scope="col">Output — your MP3</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">File</th><td>clip.mp4 — a video track plus an audio track</td><td>clip.mp3 — audio only, named after the source file</td></tr>
+                <tr><th scope="row">Duration</th><td>1:00, read from the file and shown in the file summary</td><td>1:00 — the same length, plus a few milliseconds of encoder padding</td></tr>
+                <tr><th scope="row">Audio bitrate</th><td>Whatever the camera or editor wrote, for example 128 kbps AAC</td><td>128 kbps MP3 on Free; up to 320 kbps on Pro</td></tr>
+                <tr><th scope="row">File size</th><td>The video track takes most of the space and is discarded</td><td>≈ 0.9 MB for one minute at 128 kbps</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The output figures are arithmetic, not estimates: MP3 at 128 kbps constant bitrate × 60 seconds ÷ 8 ≈ 960,000 bytes ≈ 0.9 MB — the same calculation this page uses in the format table below. You can reproduce the conversion outside the browser with <code>ffmpeg -i clip.mp4 -vn -c:a libmp3lame -b:a 128k clip.mp3</code>, which is the argument set the converter runs in your tab. For your own file the result panel prints the exact numbers, for example “MP3 · 0.9 MB · clip.mp3”.</p>
+        </section>
+
+        <section>
+          <h3>3. What changes in the result</h3>
+          <ul>
+            <li><strong>Duration stays the same.</strong> The audio track is extracted whole; the encoder pads the first and last MP3 frames, so the file can be a few milliseconds longer. Trimming on Pro is the only thing that shortens it.</li>
+            <li><strong>Bitrate is set by the encoder, not by the source.</strong> Free exports MP3 at 128 kbps; Pro goes up to 320 kbps. WAV and FLAC are lossless, so the bitrate setting does not apply to them.</li>
+            <li><strong>File size follows from bitrate and length.</strong> Size ≈ bitrate × seconds ÷ 8, and the video track is gone, so the audio is usually a fraction of the video's size — about 0.9 MB per minute at 128 kbps and 2.3 MB per minute at 320 kbps.</li>
+            <li><strong>Quality cannot go up.</strong> Re-encoding an audio track that was already 128 kbps into a 320 kbps file only makes a bigger file; match the setting to the source.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>4. When a video can't be converted, and why</h3>
+          <ul>
+            <li><strong>The video has no audio track.</strong> Silent clips and some screen recordings carry no sound at all, so there is nothing to extract.</li>
+            <li><strong>The codec isn't in the browser engine.</strong> A few proprietary or damaged streams use codecs FFmpeg's web build doesn't include; MP4 with a common audio codec is the most reliable input.</li>
+            <li><strong>The file is empty or larger than 1 GB.</strong> The converter rejects it before any encoding starts.</li>
+            <li><strong>The file is longer than your plan's single-file limit</strong> — 10 minutes on Free. The length check stops the run before encoding.</li>
+            <li><strong>The engine can't load.</strong> The first conversion downloads the FFmpeg and WebAssembly code from a CDN; without a connection it cannot start, even though your media is never uploaded.</li>
+            <li><strong>The browser runs out of memory or throttles the tab.</strong> Conversion uses your device's memory and processor, so very large files work best in a desktop browser with the tab kept in front.</li>
+            <li><strong>The trim times are invalid.</strong> On Pro, the end time has to be later than the start time, written as mm:ss.</li>
+          </ul>
+          <p>A conversion that fails is not counted against your allowance, and your file and settings stay in place so you can retry.</p>
+        </section>
+      </div>
+
       <div class="shell content-section">
         <div class="section-heading">
           <p class="eyebrow">What the tool gives you</p>
