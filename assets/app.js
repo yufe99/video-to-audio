@@ -9,7 +9,7 @@
   // unavailable, and the UMD chunk's import fallback is a webpack stub, so
   // the engine could never load. Only the core JS/WASM come from CDNs, and
   // they must be the UMD build for the classic worker's importScripts().
-  const LIB_URL = "assets/ffmpeg/ffmpeg.js";
+  const LIB_URL = "/assets/ffmpeg/ffmpeg.js";
   const MIRRORS = [
     {
       coreJS: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js",
@@ -34,62 +34,77 @@
     convert: {
       title: "Video to Audio Converter — Extract MP3, WAV, FLAC & AAC",
       description: "Extract audio from video locally in your browser. Choose MP4, MOV, WebM, AVI or MKV, convert to MP3 (WAV, FLAC and AAC on Pro), then preview and download.",
-      canonical: "https://videotoaudio.site/#/convert"
+      canonical: "https://videotoaudio.site/convert/"
     },
     pricing: {
       title: "Pricing — Video to Audio Converter",
       description: "Free: 5 conversions a month, MP3 128 kbps. Pro Monthly $4.99 (200 conversions, WAV/FLAC/AAC, batch 5, trimming) and Pro Yearly $39 (unlimited, batch 10). Conversion stays in your browser.",
-      canonical: "https://videotoaudio.site/#/pricing"
+      canonical: "https://videotoaudio.site/pricing/"
     },
     refund: {
       title: "Refund Policy — Video to Audio",
       description: "Pro subscriptions come with a 14-day refund window. Read how refunds, renewals and duplicate charges are handled.",
-      canonical: "https://videotoaudio.site/#/refund"
+      canonical: "https://videotoaudio.site/refund/"
     },
     legal: {
       title: "Legal — Video to Audio",
       description: "Read the Video to Audio privacy policy and terms of use, including how media is processed locally in your browser.",
-      canonical: "https://videotoaudio.site/#/legal"
+      canonical: "https://videotoaudio.site/legal/"
     },
     privacy: {
       title: "Privacy Policy — Video to Audio",
       description: "Learn how Video to Audio processes media locally in your browser and what page-view, advertising and contact data the site handles.",
-      canonical: "https://videotoaudio.site/#/privacy"
+      canonical: "https://videotoaudio.site/privacy/"
     },
     terms: {
       title: "Terms of Use — Video to Audio",
       description: "Read the terms for using the Video to Audio browser-based media conversion tool.",
-      canonical: "https://videotoaudio.site/#/terms"
+      canonical: "https://videotoaudio.site/terms/"
     },
     contact: {
       title: "Contact — Video to Audio",
       description: "Contact Video to Audio for converter support, bug reports, format requests and copyright notices. Do not send video or audio files.",
-      canonical: "https://videotoaudio.site/#/contact"
+      canonical: "https://videotoaudio.site/contact/"
     },
     "mp4-to-mp3": {
       title: "MP4 to MP3 Converter — Free, In Your Browser",
       description: "Extract MP3 audio from an MP4 video locally in your browser. No signup, no upload, preview and download the converted audio.",
-      canonical: "https://videotoaudio.site/#/mp4-to-mp3"
+      canonical: "https://videotoaudio.site/mp4-to-mp3/"
     },
     "mov-to-mp3": {
       title: "MOV to MP3 Converter — Free, In Your Browser",
       description: "Turn iPhone, iPad and Mac MOV recordings into MP3 audio locally in your browser. Preview and download without uploading the video.",
-      canonical: "https://videotoaudio.site/#/mov-to-mp3"
+      canonical: "https://videotoaudio.site/mov-to-mp3/"
     },
     "webm-to-mp3": {
       title: "WebM to MP3 Converter — Free, In Your Browser",
       description: "Extract MP3 audio from WebM screen recordings locally in your browser. Convert, preview and download without uploading the video.",
-      canonical: "https://videotoaudio.site/#/webm-to-mp3"
+      canonical: "https://videotoaudio.site/webm-to-mp3/"
+    },
+    "mkv-to-mp3": {
+      title: "MKV to MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Extract MP3 audio from an MKV video locally in your browser. No signup, no upload \u2014 5 free conversions a month. Pro adds WAV, FLAC, AAC, batch and trimming.",
+      canonical: "https://videotoaudio.site/mkv-to-mp3/"
+    },
+    "avi-to-mp3": {
+      title: "AVI to MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Extract MP3 audio from an AVI video locally in your browser. No signup, no upload \u2014 convert old camera and capture files, preview and download.",
+      canonical: "https://videotoaudio.site/avi-to-mp3/"
+    },
+    "video-to-mp3": {
+      title: "Video to MP3 Converter — Free, No Upload, In Your Browser",
+      description: "Convert any video to MP3 free in your browser. MP4, MOV, WebM, MKV and AVI supported, no signup, files never leave your device. Pro adds WAV, FLAC, AAC and 320 kbps.",
+      canonical: "https://videotoaudio.site/video-to-mp3/"
     },
     "how-to": {
       title: "How to Convert Video to Audio — Video to Audio",
       description: "Learn how to extract MP3, WAV, FLAC or AAC from video in your browser, including format, quality and troubleshooting guidance.",
-      canonical: "https://videotoaudio.site/#/how-to"
+      canonical: "https://videotoaudio.site/how-to/"
     },
     about: {
       title: "About — Video to Audio",
       description: "Learn how Video to Audio extracts audio locally in your browser and why local processing protects user media.",
-      canonical: "https://videotoaudio.site/#/about"
+      canonical: "https://videotoaudio.site/about/"
     }
   };
 
@@ -224,7 +239,9 @@
 
   function routeFromHash() {
     const route = location.hash.replace(/^#\/?/, "").split(/[?]/)[0];
-    return pageMeta[route] ? route : "home";
+    if (pageMeta[route]) return route;
+    const path = location.pathname.replace(/^\/|\/$/g, "");
+    return pageMeta[path] ? path : "home";
   }
 
   function renderRoute() {
