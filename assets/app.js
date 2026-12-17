@@ -2,7 +2,9 @@
 
 (function () {
   const MAX_FILE_SIZE = 1024 * 1024 * 1024;
-  const SUPPORTED_EXTENSIONS = ["mp4", "mov", "webm", "avi", "mkv", "m4v", "mpeg", "mpg", "3gp", "ogv"];
+  const VIDEO_EXTENSIONS = ["mp4", "mov", "webm", "avi", "mkv", "m4v", "mpeg", "mpg", "3gp", "ogv"];
+  const AUDIO_EXTENSIONS = ["wav", "m4a", "flac", "ogg", "aac", "mp3", "opus", "aiff", "aif", "wma"];
+  const SUPPORTED_EXTENSIONS = VIDEO_EXTENSIONS.concat(AUDIO_EXTENSIONS);
   // The @ffmpeg/ffmpeg UMD library and its worker chunk are vendored
   // same-origin under assets/ffmpeg/ (see the README there): passing a CDN
   // classWorkerURL forces a module worker where importScripts() is
@@ -95,6 +97,41 @@
       title: "Video to MP3 Converter — Free, No Upload, In Your Browser",
       description: "Convert any video to MP3 free in your browser. MP4, MOV, WebM, MKV and AVI supported, no signup, files never leave your device. Pro adds WAV, FLAC, AAC and 320 kbps.",
       canonical: "https://videotoaudio.site/video-to-mp3/"
+    },
+    "mp3-converter": {
+      title: "MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Convert video or audio files to MP3 free in your browser: MP4, MOV, WebM, WAV, M4A, FLAC, OGG and AAC. No signup, no upload — 5 free conversions a month.",
+      canonical: "https://videotoaudio.site/mp3-converter/"
+    },
+    "wav-to-mp3": {
+      title: "WAV to MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Shrink big WAV recordings to MP3 locally in your browser. No signup, no upload — 5 free conversions a month, MP3 at 128 kbps. Pro adds 320 kbps, batch and trimming.",
+      canonical: "https://videotoaudio.site/wav-to-mp3/"
+    },
+    "m4a-to-mp3": {
+      title: "M4A to MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Convert iPhone voice memos and other M4A audio to MP3 locally in your browser, so it plays on Windows, in cars and on older devices. No signup, no upload.",
+      canonical: "https://videotoaudio.site/m4a-to-mp3/"
+    },
+    "flac-to-mp3": {
+      title: "FLAC to MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Convert lossless FLAC music to MP3 locally in your browser for phones, cars and players that cannot handle FLAC. No signup, no upload — 5 free conversions a month.",
+      canonical: "https://videotoaudio.site/flac-to-mp3/"
+    },
+    "ogg-to-mp3": {
+      title: "OGG to MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Convert OGG audio from games, chat apps and recorders to MP3 locally in your browser. No signup, no upload — preview and download the result.",
+      canonical: "https://videotoaudio.site/ogg-to-mp3/"
+    },
+    "aac-to-mp3": {
+      title: "AAC to MP3 Converter — Free, In Your Browser, No Upload",
+      description: "Convert AAC audio files to MP3 locally in your browser for wider device and player support. No signup, no upload — 5 free conversions a month.",
+      canonical: "https://videotoaudio.site/aac-to-mp3/"
+    },
+    "mp3-to-wav": {
+      title: "MP3 to WAV Converter — In Your Browser, No Upload",
+      description: "Convert MP3 to WAV locally in your browser for editors and DAWs that need WAV. WAV output is a Pro feature; conversion never uploads your file.",
+      canonical: "https://videotoaudio.site/mp3-to-wav/"
     },
     "how-to": {
       title: "How to Convert Video to Audio — Video to Audio",
@@ -358,6 +395,21 @@
     const trimEnd = root.querySelector(".trim-end");
     const title = root.querySelector(".upload-title");
     title.textContent = host.dataset.title || "Choose a video";
+    // Per-page presets (format landing pages): data-input="wav" locks the
+    // accepted source format, data-output="wav" preselects the output.
+    const presetInputs = (host.dataset.input || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+    const presetOutput = (host.dataset.output || "mp3").toLowerCase();
+    if (presetInputs.length) {
+      input.accept = presetInputs.map((ext) => `.${ext}`).join(",");
+    } else if (host.dataset.acceptAll) {
+      input.accept = "video/*,audio/*," + SUPPORTED_EXTENSIONS.map((ext) => `.${ext}`).join(",");
+    }
+    const help = root.querySelector(".upload-help");
+    if (help && host.dataset.help) help.textContent = host.dataset.help;
+    const fileButton = root.querySelector(".file-button");
+    if (fileButton && host.dataset.button) fileButton.textContent = host.dataset.button;
+    const note = root.querySelector(".conversion-note");
+    if (note && host.dataset.note) note.textContent = host.dataset.note;
     // The template is cloned once per view; ids and radio-group names must
     // be unique per converter or labels activate the first view's file
     // input and only the last view keeps a checked output format.
@@ -366,8 +418,14 @@
     drop.setAttribute("for", input.id);
     root.querySelectorAll('input[type="radio"]').forEach((radio) => {
       radio.name = `audio-format-${suffix}`;
-      radio.checked = radio.value === "mp3";
+      radio.checked = radio.value === presetOutput;
     });
+    if (presetOutput === "wav" || presetOutput === "flac") {
+      const qualityField = quality.closest(".setting-field");
+      if (qualityField) qualityField.hidden = true;
+      quality.hidden = true;
+      qualityLabel.hidden = true;
+    }
     preview.setAttribute("aria-label", "Converted audio preview");
 
     let selectedFiles = []; // [{ file, durationSec|null }]
@@ -431,7 +489,10 @@
           label.classList.toggle("locked", !allowed);
           label.title = allowed ? "" : `${radio.value.toUpperCase()} output is a Pro feature`;
         }
-        if (!allowed && radio.checked) {
+        // Keep a page-preset output (e.g. WAV on /mp3-to-wav/) selected
+        // even when locked, so Convert explains it is a Pro feature
+        // instead of silently switching the user to MP3.
+        if (!allowed && radio.checked && radio.value !== presetOutput) {
           const mp3 = root.querySelector('input[type="radio"][value="mp3"]');
           if (mp3) mp3.checked = true;
         }
@@ -472,20 +533,25 @@
     entitlementListeners.push(applyEntitlements);
 
     function validateFile(file) {
-      if (!file) return "No file was selected. Choose a video and try again.";
-      if (!file.size) return "This file is empty. Choose a non-empty video file.";
+      if (!file) return "No file was selected. Choose a file and try again.";
+      if (!file.size) return "This file is empty. Choose a non-empty media file.";
       if (file.size > MAX_FILE_SIZE) return `This file is ${formatBytes(file.size)}. The converter supports files up to ${formatBytes(MAX_FILE_SIZE)}.`;
       const extension = extensionOf(file);
-      const mimeLooksLikeVideo = !file.type || file.type.startsWith("video/") || file.type === "application/octet-stream";
-      if (!SUPPORTED_EXTENSIONS.includes(extension) || !mimeLooksLikeVideo) {
-        return `“${file.name}” is not a supported video type. Choose MP4, MOV, WebM, AVI or MKV, or another common browser-decodable video format.`;
+      const mimeLooksLikeMedia = !file.type || file.type.startsWith("video/") || file.type.startsWith("audio/") || file.type === "application/octet-stream";
+      if (presetInputs.length && !presetInputs.includes(extension)) {
+        const wanted = presetInputs.map((ext) => ext.toUpperCase()).join(" or ");
+        return `“${file.name}” is not a ${wanted} file. This page converts ${wanted} files — for other formats use the MP3 converter hub at /mp3-converter/.`;
+      }
+      if (!SUPPORTED_EXTENSIONS.includes(extension) || !mimeLooksLikeMedia) {
+        return `“${file.name}” is not a supported media type. Choose a video (MP4, MOV, WebM, AVI, MKV) or an audio file (WAV, M4A, FLAC, OGG, AAC, MP3).`;
       }
       return null;
     }
 
     function probeMetadata(entry, isFirst) {
       const url = URL.createObjectURL(entry.file);
-      const video = document.createElement("video");
+      const isAudio = AUDIO_EXTENSIONS.includes(extensionOf(entry.file));
+      const video = document.createElement(isAudio ? "audio" : "video");
       video.preload = "metadata";
       video.muted = true;
       video.src = url;
@@ -650,11 +716,11 @@
       };
       ff.on("progress", progressHandler);
       try {
-        setProgress(null, `${label}Reading the video locally…`);
+        setProgress(null, `${label}Reading the file locally…`);
         const bytes = await readBytes(entry.file);
         if (cancelled || generation !== engineGeneration) throw new Error("Conversion cancelled.");
         await ff.writeFile(inputName, bytes);
-        setProgress(null, `${label}Extracting and encoding the audio track…`);
+        setProgress(null, `${label}Converting and encoding the audio…`);
         const args = [];
         const start = parseTime(trimStart.value);
         const end = parseTime(trimEnd.value);
@@ -669,9 +735,9 @@
         args.push(outputName);
         const exitCode = await ff.exec(args);
         if (cancelled || generation !== engineGeneration) throw new Error("Conversion cancelled.");
-        if (exitCode !== 0) throw new Error("The browser engine could not read an audio track from this file. The video may be damaged, may have no audio, or may use an unsupported codec.");
+        if (exitCode !== 0) throw new Error("The browser engine could not read audio from this file. It may be damaged, contain no audio, or use an unsupported codec.");
         const output = await ff.readFile(outputName);
-        if (!output || !output.length) throw new Error("No audio track was found in this video. Choose a video that contains audio.");
+        if (!output || !output.length) throw new Error("No audio was found in this file. Choose a file that contains audio.");
         return new Blob([output], { type: details.mime });
       } finally {
         try { ff.off("progress", progressHandler); } catch (_) {}
@@ -683,7 +749,7 @@
     async function convert() {
       if (busy) return;
       if (!selectedFiles.length) {
-        showError("No file was selected. Choose a video and try again.");
+        showError("No file was selected. Choose a file and try again.");
         return;
       }
       for (const entry of selectedFiles) {
