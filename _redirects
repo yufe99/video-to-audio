@@ -1,9 +1,4 @@
-# Hash-routed single page: send clean paths to their views.
-/pricing /#/pricing 302
+# Real static pages now serve /pricing/, /mp4-to-mp3/ etc. directly.
+# Only the converter view remains hash-routed on the home page.
 /convert /#/convert 302
-/mp4-to-mp3 /#/mp4-to-mp3 302
-/mov-to-mp3 /#/mov-to-mp3 302
-/webm-to-mp3 /#/webm-to-mp3 302
-/privacy /#/privacy 302
-/terms /#/terms 302
-/contact /#/contact 302
+/legal /#/legal 302
