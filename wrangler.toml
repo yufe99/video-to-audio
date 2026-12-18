@@ -16,8 +16,8 @@ WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
 # Secrets (set on the Pages project, never in this file):
 #   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / SESSION_SECRET
 #   WAFFO_TEST_PRIVATE_KEY (test) / WAFFO_PRIVATE_KEY (prod)
-# Until GOOGLE_CLIENT_ID/SECRET are set, sign-in honestly reports
-# "Sign-in coming soon" (sign_in_ready=false).
+# Sign-in and Pro checkout are live in prod. If GOOGLE_CLIENT_ID/SECRET
+# were ever unset, sign-in would report unavailable (sign_in_ready=false).
 
 [[kv_namespaces]]
 binding = "VTA_KV"
