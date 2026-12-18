@@ -1,0 +1,38 @@
+# Video to Audio
+
+> Browser-based video to audio converter at https://videotoaudio.site — extract MP3, WAV, FLAC or AAC audio from MP4, MOV, WebM, AVI and MKV video. Conversion runs locally in the browser; media files are never uploaded. Free plan: 5 conversions a month, no signup. Pro Monthly is $4.99/month and Pro Yearly is $39/year.
+
+## Converter tools
+
+- [Video to Audio Converter](https://videotoaudio.site/): Extract the audio track from a video file in your browser, preview it, and download it. Files stay on your device.
+- [MP3 Converter](https://videotoaudio.site/mp3-converter/): Hub for converting video and audio files to MP3, and MP3 to WAV, in your browser.
+- [Video to MP3](https://videotoaudio.site/video-to-mp3/): Convert any common video file to MP3 audio.
+- [MP4 to MP3](https://videotoaudio.site/mp4-to-mp3/): Extract MP3 audio from an MP4 video.
+- [MOV to MP3](https://videotoaudio.site/mov-to-mp3/): Extract MP3 audio from a MOV video.
+- [WebM to MP3](https://videotoaudio.site/webm-to-mp3/): Extract MP3 audio from a WebM video.
+- [MKV to MP3](https://videotoaudio.site/mkv-to-mp3/): Extract MP3 audio from an MKV video.
+- [AVI to MP3](https://videotoaudio.site/avi-to-mp3/): Extract MP3 audio from an AVI video.
+- [WAV to MP3](https://videotoaudio.site/wav-to-mp3/): Convert WAV audio to MP3.
+- [M4A to MP3](https://videotoaudio.site/m4a-to-mp3/): Convert M4A audio to MP3.
+- [FLAC to MP3](https://videotoaudio.site/flac-to-mp3/): Convert FLAC audio to MP3.
+- [OGG to MP3](https://videotoaudio.site/ogg-to-mp3/): Convert OGG audio to MP3.
+- [AAC to MP3](https://videotoaudio.site/aac-to-mp3/): Convert AAC audio to MP3.
+- [MP3 to WAV](https://videotoaudio.site/mp3-to-wav/): Convert MP3 audio to WAV.
+- [How to Convert Video to Audio](https://videotoaudio.site/how-to/): Step-by-step guide to extracting audio from a video.
+
+## Pricing
+
+- [Pricing](https://videotoaudio.site/pricing/): Free, Pro Monthly and Pro Yearly plans, and how billing works.
+- Free: $0, no account needed. 5 conversions a month, single file up to 10 minutes, MP3 at 128 kbps, one file at a time, no watermark.
+- Pro Monthly: $4.99/month. 200 conversions a month, single file up to 1 hour, MP3 up to 320 kbps plus WAV, FLAC and AAC output, batch up to 5 files, trim start and end time, no watermark.
+- Pro Yearly: $39/year (about $3.25/month, billed yearly; best value). Unlimited conversions, single file up to 3 hours, MP3 up to 320 kbps plus WAV, FLAC and AAC output, batch up to 10 files, trim start and end time, no watermark.
+- Pro is a subscription; sign in with Google and choose a plan on the pricing page to upgrade. Cancel anytime — Pro stays active until the end of the paid period. Each converted file counts once, including each file in a batch; failed or cancelled conversions are not counted. Conversion runs in the browser on every plan, so files are never uploaded.
+
+## Legal and support
+
+- [About](https://videotoaudio.site/about/): What Video to Audio is and how it works.
+- [Privacy Policy](https://videotoaudio.site/privacy/): How account, payment and contact data are handled; media is processed locally.
+- [Terms of Service](https://videotoaudio.site/terms/): Plan limits, billing and acceptable use.
+- [Refund Policy](https://videotoaudio.site/refund/): 14-day refund terms for Pro purchases.
+- [Contact](https://videotoaudio.site/contact/): Support contact — hello@videotoaudio.site.
+- [Sitemap](https://videotoaudio.site/sitemap.xml): Full list of public pages.
