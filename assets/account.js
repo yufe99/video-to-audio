@@ -13,8 +13,11 @@
      GET  /api/pay/status    -> { ready: boolean, test_mode: boolean }
      POST /api/waffo/checkout { plan: "monthly"|"yearly" } -> { checkout_url }
      GET  /api/pay/reconcile -> called once when returning with ?waffo_success=1
-   Everything degrades quietly when the backend is not configured yet:
-   "Sign-in coming soon" / Pro buttons stay "Coming soon" and disabled.
+   Pro is live (Free 5/month, Monthly $4.99, Yearly $39). Buttons ship
+   with the purchase price as their initial label and stay disabled
+   until /api/pay/status confirms checkout is ready; if sign-in or
+   payments are ever unavailable they degrade to a neutral
+   "unavailable" label instead of an expired pre-launch one.
    The converter (assets/app.js) reads window.VTAAccount.getState() and
    listens for "vta:account" events to gate formats/batch/duration. */
 (function () {
@@ -149,7 +152,7 @@
     }
     var actions = "";
     if (!state.payReady) {
-      actions = '<button type="button" class="vta-panel-btn" disabled>Payments coming soon</button>';
+      actions = '<button type="button" class="vta-panel-btn" disabled>Payments unavailable — try again soon</button>';
     } else if (isPro) {
       var period = state.tier === "yearly" ? "yearly" : "monthly";
       actions =
@@ -231,7 +234,7 @@
     } else {
       area.innerHTML =
         '<button type="button" class="vta-signin" data-shipsite-google-login="true" disabled>' +
-        (state.status === "loading" ? "Sign in" : "Sign-in coming soon") + "</button>";
+        (state.status === "loading" ? "Sign in" : "Sign-in unavailable") + "</button>";
     }
   }
 
@@ -279,8 +282,10 @@
         return;
       }
       if (!state.payReady) {
+        // Initial / not-yet-confirmed state: keep the live purchase
+        // price as the label, disabled until pay status confirms.
         btn.disabled = true;
-        btn.textContent = (plan === "yearly" ? "Yearly" : "Monthly") + " — Coming soon";
+        btn.textContent = "Upgrade to Pro — " + priceLabel(plan) + (plan === "yearly" ? " (best value)" : "");
         return;
       }
       btn.disabled = false;
@@ -303,7 +308,7 @@
       if (state.signInReady) {
         window.location.href = "/api/auth/google/start?returnTo=/%23/pricing";
       } else {
-        payNotice("Payments are being activated — please try again soon.");
+        payNotice("Payments are temporarily unavailable — please try again soon.");
       }
       return;
     }
@@ -323,10 +328,10 @@
     }).then(function (d) {
       if (!d) return;
       if (d.checkout_url) { window.location.href = d.checkout_url; return; }
-      payNotice("Payments are being activated — please try again soon.");
+      payNotice("Payments are temporarily unavailable — please try again soon.");
       renderProButton();
     }).catch(function () {
-      payNotice("Payments are being activated — please try again soon.");
+      payNotice("Payments are temporarily unavailable — please try again soon.");
       renderProButton();
     });
   }
