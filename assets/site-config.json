@@ -1,0 +1,10 @@
+{
+  "analyticsTags": {
+    "ga4": "G-XGTVWJYD0N",
+    "cloudflare": "6625b2c7a280490fa09d95091239d560",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "videotoaudio.site"
+    }
+  }
+}
