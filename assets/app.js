@@ -145,6 +145,39 @@
     }
   };
 
+  // Shipsite measurement: report the plan's key events through
+  // assets/events.js. Both files are deferred, so an event reported before
+  // the helper ran is queued for it; a failed send never breaks the page.
+  function reportEvent(name, props) {
+    try {
+      if (typeof window.track === "function") {
+        window.track(name, props || {});
+        return;
+      }
+      (window.__shipsiteQueue = window.__shipsiteQueue || []).push({ name: name, props: props || {} });
+    } catch (_) { /* measurement never breaks the page */ }
+  }
+
+  let pageViewReported = false;
+  // One page_view per page load, with the entrance flag when it opens a visit.
+  function reportPageView() {
+    if (pageViewReported) return;
+    pageViewReported = true;
+    const props = {};
+    try {
+      const entries = performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
+      const reloaded = Boolean(entries[0] && entries[0].type === "reload");
+      let referrerHost = "";
+      if (document.referrer) referrerHost = new URL(document.referrer).hostname;
+      const otherHost = Boolean(referrerHost) && referrerHost !== location.hostname;
+      if (!reloaded && (!referrerHost || otherHost)) props.entrance = true;
+      if (otherHost) props.referrer = referrerHost;
+      const utmSource = new URLSearchParams(location.search).get("utm_source");
+      if (utmSource) props.utm_source = utmSource.slice(0, 60);
+    } catch (_) { /* entrance details are optional */ }
+    reportEvent("page_view", props);
+  }
+
   let ffmpegInstance = null;
   let ffmpegPromise = null;
   let engineGeneration = 0;
@@ -433,6 +466,8 @@
     let busy = false;
     let cancelled = false;
     let objectUrl = null;
+    let jobCount = 0;
+    let lastResultFormat = "mp3";
 
     function releaseOutput() {
       preview.removeAttribute("src");
@@ -781,6 +816,8 @@
         return;
       }
 
+      jobCount += 1;
+      reportEvent("task_start", { retry: jobCount > 1, format: format, lane: "device" });
       busy = true;
       cancelled = false;
       const generation = engineGeneration;
@@ -838,6 +875,8 @@
           });
           batchResults.hidden = false;
         }
+        lastResultFormat = format;
+        reportEvent("task_complete", { format: format, files: results.length, lane: "device" });
         setProgress(100, "Done. Your audio is ready to preview and download.");
         progressPanel.hidden = true;
         resultPanel.hidden = false;
@@ -851,6 +890,7 @@
             : "Conversion cancelled. Your selected file and settings were kept, so you can retry when ready.");
         } else {
           const message = error && error.message ? error.message : "The conversion failed unexpectedly.";
+          reportEvent("task_error", { reason: /engine|resource|timed out/i.test(message) ? "engine_error" : "conversion_failed" });
           showError(completed
             ? `${message} ${completed} of ${total} files finished and were counted; the rest were not.`
             : `${message} The file was not uploaded and the conversion was not counted. Check the format, codec, file size and available browser memory, then retry.`);
@@ -897,6 +937,13 @@
     }));
     convertButton.addEventListener("click", convert);
     retryButton.addEventListener("click", convert);
+    download.addEventListener("click", () => reportEvent("export", { format: lastResultFormat, lane: "device" }));
+    if (batchResults) {
+      batchResults.addEventListener("click", (event) => {
+        const link = event.target && event.target.closest ? event.target.closest("a[download]") : null;
+        if (link) reportEvent("export", { format: lastResultFormat, lane: "device" });
+      });
+    }
     cancelButton.addEventListener("click", () => {
       cancelled = true;
       resetEngine();
@@ -928,6 +975,7 @@
 
 
   function init() {
+    reportPageView();
     document.querySelectorAll("[data-converter]").forEach(buildConverter);
     if (window.VTAAccount) applyAccountState(window.VTAAccount.getState());
     window.addEventListener("hashchange", renderRoute);
