@@ -7,6 +7,7 @@
 - [Video to Audio Converter](https://videotoaudio.site/): Extract the audio track from a video file in your browser, preview it, and download it. Files stay on your device.
 - [MP3 Converter](https://videotoaudio.site/mp3-converter/): Hub for converting video and audio files to MP3, and MP3 to WAV, in your browser.
 - [Video to MP3](https://videotoaudio.site/video-to-mp3/): Convert any common video file to MP3 audio.
+- [Video to WAV](https://videotoaudio.site/video-to-wav/): Convert any common video file to WAV audio with the Video to WAV converter.
 - [MP4 to MP3](https://videotoaudio.site/mp4-to-mp3/): Extract MP3 audio from an MP4 video.
 - [MOV to MP3](https://videotoaudio.site/mov-to-mp3/): Extract MP3 audio from a MOV video.
 - [WebM to MP3](https://videotoaudio.site/webm-to-mp3/): Extract MP3 audio from a WebM video.
