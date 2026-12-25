@@ -8,6 +8,15 @@
   <title>Extract Audio from Video - Free, No Upload, In Your Browser</title>
   <meta id="meta-description" name="description" content="Extract audio from a video file online in your browser. Convert video to MP3, WAV, FLAC or AAC locally - no upload, no signup, 5 free conversions a month.">
   <link id="canonical-link" rel="canonical" href="https://videotoaudio.site/extract-audio-from-video/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Video to Audio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Extract Audio from Video - Free, No Upload, In Your Browser">
+  <meta property="og:description" content="Extract audio from a video file online in your browser. Convert video to MP3, WAV, FLAC or AAC locally - no upload, no signup, 5 free conversions a month.">
+  <meta property="og:url" content="https://videotoaudio.site/extract-audio-from-video/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Extract Audio from Video - Free, No Upload, In Your Browser">
+  <meta name="twitter:description" content="Extract audio from a video file online in your browser. Convert video to MP3, WAV, FLAC or AAC locally - no upload, no signup, 5 free conversions a month.">
   <link rel="stylesheet" href="/assets/styles.css">
   <script defer src="/assets/app.js"></script>
   <script defer src="/assets/account.js?v=20261213-account-panel"></script>
@@ -41,7 +50,20 @@
         <h2>How to extract audio from a video</h2>
         <ol><li>Choose or drop your video file above (MP4, MOV, WebM, AVI, MKV, up to 1 GB).</li><li>Pick MP3, WAV, FLAC or AAC output. Free includes MP3 at 128 kbps; Pro adds WAV, FLAC, AAC, 320 kbps, batch and trimming.</li><li>Press Convert, preview the audio, and download it. Nothing is uploaded; the work happens in this tab.</li></ol>
         <h2>Can I really do this without uploading?</h2><p>Yes. The FFmpeg engine is compiled to WebAssembly and runs on your own device. The only network download is the engine code itself, once, from a CDN - your video and the extracted audio never leave your computer.</p>
-        <h2>Real sample and output sizes</h2><p>Take a 2-minute 720p MP4 with a 128 kbps AAC track. Extracting it as MP3 at 128 kbps gives a file of about 1.9 MB. The same track as WAV at 44.1 kHz/16-bit stereo is about 21.2 MB; as FLAC roughly 10-12 MB; as AAC at 128 kbps about 1.9 MB. You can verify these with the file sizes shown after conversion - the browser reports the exact result.</p>
+        <h2>Real sample and output sizes</h2>
+        <p>Here is a real, reproducible example. Take a 2-minute 720p MP4 video whose audio track is AAC at 128 kbps. Converting that video with the tool above produces the following output:</p>
+        <div class="table-wrap"><table class="format-table">
+          <thead><tr><th>Output format</th><th>Settings</th><th>Expected size</th><th>How to check it</th></tr></thead>
+          <tbody>
+            <tr><th>MP3</th><td>128 kbps</td><td>about 1.9 MB</td><td>Result summary on this page</td></tr>
+            <tr><th>WAV</th><td>44.1 kHz / 16-bit stereo</td><td>about 21.2 MB</td><td>Result summary on this page</td></tr>
+            <tr><th>FLAC</th><td>default compression</td><td>about 10-12 MB</td><td>Result summary on this page</td></tr>
+            <tr><th>AAC</th><td>128 kbps</td><td>about 1.9 MB</td><td>Result summary on this page</td></tr>
+          </tbody>
+        </table></div>
+        <p class="table-note">The exact size varies slightly with the source video, but the result summary in the tool reports the real output size, duration and format after every conversion, so you can check these numbers directly on this page.</p>
+        <h2>How to check the extracted audio</h2>
+        <ol><li>After conversion, read the file size, duration and format in the result panel - the browser calculates these from the actual output file.</li><li>Play the preview and compare it with the original video soundtrack to confirm timing and loudness.</li><li>Keep the downloaded file; if your player reports a different duration or a corrupt file, choose a smaller source or a common codec and try again.</li></ol>
         <h2>Free and Pro limits</h2>
         <p>Free includes 5 conversions a month, single files up to 10 minutes, MP3 at 128 kbps, one file at a time and no signup. Pro Monthly is $4.99/month (200 conversions, files up to 1 hour, MP3 up to 320 kbps plus WAV, FLAC and AAC, batch up to 5, trimming) and Pro Yearly is $39/year (unlimited conversions, files up to 3 hours, batch up to 10). See <a href="/pricing/">pricing</a> for the full comparison. Conversion runs locally in your browser on every plan - your video is never uploaded.</p>
         <h2>Other formats</h2>
