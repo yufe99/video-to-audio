@@ -183,8 +183,12 @@ img, svg { max-width: 100%; }
   .nav-shell { align-items: flex-start; flex-direction: column; gap: 4px; padding-block: 9px; }
   .site-nav { width: 100%; justify-content: space-between; }
   .site-nav a { padding-inline: 7px; font-size: .88rem; }
-  .hero-grid { padding-block: 44px; }
-  .hero-card { padding: 22px; }
+  .hero-grid { padding-block: 30px; gap: 22px; }
+  /* Workflow steps repeat in "How to convert" below; on small screens the
+     converter box itself takes the first screen instead. */
+  .hero-card { display: none; }
+  .hero-copy { font-size: 1rem; margin-top: 14px; }
+  .hero-actions { margin-top: 20px; }
   .converter-section { width: min(100% - 20px, 1120px); padding-top: 24px; }
   .upload-panel, .settings-panel { padding: 20px; }
   .format-options { grid-template-columns: 1fr 1fr; }
@@ -256,3 +260,12 @@ img, svg { max-width: 100%; }
   .pricing-grid, .legal-index { grid-template-columns: 1fr; }
   #account-area { margin-left: 0; }
 }
+
+.pricing-trust { margin-top: 10px; font-size: .92rem; color: var(--muted); }
+.lead-form { margin-top: 18px; padding-top: 16px; border-top: 1px solid #cde8d8; }
+.lead-label { display: block; font-weight: 650; margin-bottom: 8px; }
+.lead-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.lead-email { flex: 1 1 220px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.lead-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lead-note { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.lead-status { margin: 8px 0 0; font-size: .9rem; font-weight: 600; }
