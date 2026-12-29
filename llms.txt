@@ -18,6 +18,9 @@
 - [OGG to MP3](https://videotoaudio.site/ogg-to-mp3/): Convert OGG audio to MP3.
 - [AAC to MP3](https://videotoaudio.site/aac-to-mp3/): Convert AAC audio to MP3.
 - [MP3 to WAV](https://videotoaudio.site/mp3-to-wav/): Convert MP3 audio to WAV.
+- [How to Turn a Video Into an Audio File](https://videotoaudio.site/how-to-turn-video-into-audio/): Step-by-step guide with the converter on the page.
+- [Extract Audio From Video on iPhone](https://videotoaudio.site/extract-audio-from-video-iphone/): Get MP3 audio from iPhone MOV recordings in Safari, no app.
+- [Turn Video to Audio](https://videotoaudio.site/turn-video-to-audio/): Turn any common video file into MP3 audio online.
 - [How to Convert Video to Audio](https://videotoaudio.site/how-to/): Step-by-step guide to extracting audio from a video.
 
 ## Pricing
