@@ -389,6 +389,78 @@
     const download = root.querySelector(".download-button");
     const resetButton = root.querySelector(".reset-button");
     const batchResults = root.querySelector(".batch-results");
+    // Share + optional email capture on the result panel (injected here so
+    // every page sharing the converter template gets it). The email form
+    // posts to /api/lead, which stores the address in KV; it never blocks
+    // the download and is not required to use the converter.
+    (function addResultExtras() {
+      const actions = root.querySelector(".result-actions");
+      if (!actions || actions.querySelector(".share-button")) return;
+      const shareButton = document.createElement("button");
+      shareButton.type = "button";
+      shareButton.className = "button button-secondary share-button";
+      shareButton.textContent = "Share this converter";
+      shareButton.addEventListener("click", async () => {
+        const shareData = {
+          title: "Video to Audio Converter",
+          text: "Convert video to MP3/WAV/FLAC in your browser — files are never uploaded.",
+          url: "https://videotoaudio.site/",
+        };
+        try {
+          if (navigator.share) { await navigator.share(shareData); return; }
+          await navigator.clipboard.writeText(shareData.url);
+          shareButton.textContent = "Link copied";
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          shareButton.textContent = "Copy: videotoaudio.site";
+        }
+        setTimeout(() => { shareButton.textContent = "Share this converter"; }, 3000);
+      });
+      actions.appendChild(shareButton);
+
+      const form = document.createElement("form");
+      form.className = "lead-form";
+      form.innerHTML =
+        '<label class="lead-label">Want Pro tips and new-format updates by email? (optional)</label>' +
+        '<div class="lead-row">' +
+        '<input type="email" class="lead-email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">' +
+        '<input type="text" class="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<button type="submit" class="button button-secondary lead-submit">Notify me</button>' +
+        "</div>" +
+        '<p class="lead-note">One email now and then, no spam. Unsubscribe anytime via hello@videotoaudio.site. Your files stay on your device either way.</p>' +
+        '<p class="lead-status" role="status" aria-live="polite"></p>';
+      resultPanel.appendChild(form);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const emailInput = form.querySelector(".lead-email");
+        const status = form.querySelector(".lead-status");
+        const submit = form.querySelector(".lead-submit");
+        submit.disabled = true;
+        status.textContent = "Saving…";
+        try {
+          const res = await fetch("/api/lead", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: emailInput.value.trim(),
+              source: location.pathname,
+              hp: form.querySelector(".lead-hp").value,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            status.textContent = "Thanks — you're on the list.";
+            form.querySelector(".lead-row").hidden = true;
+          } else {
+            status.textContent = "That didn't save. Check the address and try again.";
+            submit.disabled = false;
+          }
+        } catch (err) {
+          status.textContent = "That didn't save. Check your connection and try again.";
+          submit.disabled = false;
+        }
+      });
+    })();
     const planNote = root.querySelector(".plan-note");
     const uploadPlan = root.querySelector(".upload-plan");
     const trimStart = root.querySelector(".trim-start");
