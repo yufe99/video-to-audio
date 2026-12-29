@@ -701,6 +701,37 @@ async function payStatus(env) {
   });
 }
 
+
+// --- Email capture ----------------------------------------------------------
+// Optional result-page signup. Stored in the same KV namespace as user
+// records under lead:<email>; never required to convert or download.
+async function leadCapture(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!kvBound(env)) return kvNotBound();
+  if (rateLimited(`lead:${clientIp(request)}`, 10, 60 * 60 * 1000)) {
+    return json({ error: "rate_limited" }, 429);
+  }
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  if (body && typeof body.hp === "string" && body.hp.trim()) {
+    return json({ ok: true }); // honeypot: silently accept bots
+  }
+  const email = String((body && body.email) || "").trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return json({ error: "invalid_email" }, 400);
+  }
+  const source = String((body && body.source) || "/").slice(0, 200);
+  const key = `lead:${email}`;
+  const existing = await kvJson(env, key);
+  await kvPut(env, key, {
+    email,
+    source,
+    created_at: (existing && existing.created_at) || new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  });
+  return json({ ok: true });
+}
+
 // --- Router -----------------------------------------------------------------
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -729,6 +760,7 @@ export async function handleApi(request, env) {
   if (path === "/api/usage/consume") return usageConsume(request, env);
   if (path === "/api/usage/refund") return usageRefund(request, env);
   if (path === "/api/pay/status") return payStatus(env);
+  if (path === "/api/lead") return leadCapture(request, env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
   if (path === "/api/waffo/checkout" || path === "/api/pay/checkout") return waffoCheckout(request, env);
   if (path === "/api/waffo/webhook") return waffoWebhook(request, env);
