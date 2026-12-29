@@ -16,6 +16,22 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Video to Audio Converter",
+  "url": "https://videotoaudio.site/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Extract MP3, WAV, FLAC or AAC audio from MP4, MOV, WebM, AVI and MKV video locally in your browser. Files are never uploaded to a conversion server.",
+  "offers": [
+    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "5 conversions a month, single files up to 10 minutes, MP3 at 128 kbps, no signup, no watermark." },
+    { "@type": "Offer", "name": "Pro Monthly", "price": "4.99", "priceCurrency": "USD", "description": "200 conversions a month, files up to 1 hour, MP3 up to 320 kbps plus WAV, FLAC and AAC, batch 5, trimming." },
+    { "@type": "Offer", "name": "Pro Yearly", "price": "39", "priceCurrency": "USD", "description": "Unlimited conversions, files up to 3 hours, MP3 up to 320 kbps plus WAV, FLAC and AAC, batch 10, trimming." }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -73,6 +89,7 @@
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#/convert" data-route="convert">Converter</a>
+        <a href="/turn-video-to-audio/">Turn Video to Audio</a>
         <a href="/pricing/" data-route="pricing">Pricing</a>
         <a href="#/legal" data-route="legal">Legal</a>
         <a href="/contact/" data-route="contact">Contact</a>
@@ -241,6 +258,7 @@
       </div>
       <p class="pay-notice" role="status"></p>
       <p class="pricing-note">Conversion always runs in your browser — your files are never uploaded, on any plan. Pro is for people who convert regularly, need long files, lossless formats or batches. Cancel anytime; Pro stays active until the end of the paid period.</p>
+          <p class="pricing-trust">Secure checkout via Waffo — we never see your full card number. 14-day refund on Pro purchases. <a href="/refund/">Refund policy</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
       </div>
 
       <div class="shell content-section">
@@ -329,6 +347,7 @@
       </div>
       <p class="pay-notice" role="status"></p>
       <p class="pricing-note">Conversion always runs in your browser — your files are never uploaded, on any plan. Pro is for people who convert regularly, need long files, lossless formats or batches. Cancel anytime; Pro stays active until the end of the paid period.</p>
+          <p class="pricing-trust">Secure checkout via Waffo — we never see your full card number. 14-day refund on Pro purchases. <a href="/refund/">Refund policy</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
       </div>
       <div class="shell narrow prose-section">
         <h2>Which plan fits you?</h2>
@@ -383,7 +402,7 @@
         <p>Without an account, the Free plan's monthly conversion count is stored only in your browser's local storage and is never sent to us. Clearing site data resets it.</p>
         <h2>Site data</h2>
         <p>Site hosting providers and CDN operators process the technical information needed to deliver pages and engine resources. We use privacy-respecting page analytics (Plausible) and session analytics (Microsoft Clarity) to understand aggregate usage; they must not receive media bytes, media filenames or conversion results.</p>
-        <p>Contact messages are retained only as long as reasonably needed to respond to the request. You may ask us to delete a contact message by emailing <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a>, subject to legal record-keeping requirements.</p>
+        <p>Contact messages are retained only as long as reasonably needed to respond to the request. You may ask us to delete a contact message by emailing <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a>, subject to legal record-keeping requirements. If you optionally leave your email on a result page for product updates, we store that address and the page you signed up from, use it only for those updates, and delete it on request to the same address.</p>
         <h2>Your data rights</h2>
         <p>You may request access to, export of, correction of, or deletion of your account data (name, email, plan and usage records) at any time by emailing <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a> from the address on your account. We will respond within a reasonable time and delete the account record unless we must keep part of it for legal, tax or fraud-prevention reasons, in which case we will tell you what is kept and why. Because media is processed locally, there is no server copy of your files for us to access, export or delete.</p>
         <p>You may block third-party engine requests using browser network controls, although the converter will then fail until an engine can load. You may clear temporary site data, including the guest conversion counter, through your browser.</p>
@@ -503,7 +522,7 @@
         <p>Browser-based video to audio extraction. Media files are not uploaded by the converter.</p>
         <p>Contact: <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a></p>
       </div>
-      <nav aria-label="Footer converter links"><h2>Converter</h2><a href="#/convert">Video to Audio</a><a href="/mp3-converter/">MP3 Converter</a><a href="/mp4-to-mp3/">MP4 to MP3</a><a href="/mov-to-mp3/">MOV to MP3</a><a href="/webm-to-mp3/">WebM to MP3</a><a href="/mkv-to-mp3/">MKV to MP3</a><a href="/avi-to-mp3/">AVI to MP3</a><a href="/video-to-mp3/">Video to MP3</a><a href="/how-to/">How to</a></nav><nav aria-label="Footer audio format links"><h2>Audio formats</h2><a href="/wav-to-mp3/">WAV to MP3</a><a href="/m4a-to-mp3/">M4A to MP3</a><a href="/flac-to-mp3/">FLAC to MP3</a><a href="/ogg-to-mp3/">OGG to MP3</a><a href="/aac-to-mp3/">AAC to MP3</a><a href="/mp3-to-wav/">MP3 to WAV</a></nav>
+      <nav aria-label="Footer converter links"><h2>Converter</h2><a href="#/convert">Video to Audio</a><a href="/mp3-converter/">MP3 Converter</a><a href="/mp4-to-mp3/">MP4 to MP3</a><a href="/mov-to-mp3/">MOV to MP3</a><a href="/webm-to-mp3/">WebM to MP3</a><a href="/mkv-to-mp3/">MKV to MP3</a><a href="/avi-to-mp3/">AVI to MP3</a><a href="/video-to-mp3/">Video to MP3</a><a href="/how-to/">How to</a><a href="/how-to-turn-video-into-audio/">How to turn video into audio</a><a href="/extract-audio-from-video-iphone/">Extract audio on iPhone</a><a href="/turn-video-to-audio/">Turn video to audio</a></nav><nav aria-label="Footer audio format links"><h2>Audio formats</h2><a href="/wav-to-mp3/">WAV to MP3</a><a href="/m4a-to-mp3/">M4A to MP3</a><a href="/flac-to-mp3/">FLAC to MP3</a><a href="/ogg-to-mp3/">OGG to MP3</a><a href="/aac-to-mp3/">AAC to MP3</a><a href="/mp3-to-wav/">MP3 to WAV</a></nav>
       <nav aria-label="Footer related tools"><h2>Related tool</h2><a href="https://videocompressor.cc/">Video Compressor — shrink a video file</a></nav>
       <nav aria-label="Footer legal links"><h2>Support &amp; legal</h2><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="#/legal">Legal</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
     </div>
