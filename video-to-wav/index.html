@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b5fff">
+  <title>Video to WAV Converter — Local, No Upload</title>
+  <meta id="meta-description" name="description" content="Convert video to WAV locally in your browser with no signup and no upload. Extract editor-friendly 16-bit PCM WAV audio from MP4, MOV, WebM, AVI and MKV.">
+  <link id="canonical-link" rel="canonical" href="https://videotoaudio.site/video-to-wav/">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/app.js"></script>
+  <script defer src="/assets/account.js?v=20261213-account-panel"></script>
+<script defer data-domain="videotoaudio.site" src="https://plausible.shipsolo.io/js/script.js"></script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlidtry5so");</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XGTVWJYD0N"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-XGTVWJYD0N');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert video to WAV?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a video in the converter, press Convert, then preview and download the WAV. The conversion runs locally in your browser, and no registration is required to start."}}, {"@type": "Question", "name": "What WAV bit depth and sample rate are used?", "acceptedAnswer": {"@type": "Answer", "text": "The converter writes uncompressed 16-bit PCM WAV audio and preserves the source audio track's sample rate and channel layout where supported. A WAV file cannot add quality that was not present in the video."}}, {"@type": "Question", "name": "Can I convert multiple videos at once?", "acceptedAnswer": {"@type": "Answer", "text": "Batch conversion depends on your current plan. The converter applies the site's existing plan entitlements automatically and shows the batch limit for the active plan."}}, {"@type": "Question", "name": "Are my videos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. FFmpeg.wasm runs locally in your browser tab. The engine code may download from a CDN on first use, but your media never leaves your device."}}]}</script></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="/" data-route="home" aria-label="Video to Audio home">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span>Video to Audio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/convert/" data-route="convert">Converter</a>
+        <a href="/pricing/" data-route="pricing">Pricing</a>
+        <a href="/legal/" data-route="legal">Legal</a>
+        <a href="/contact/" data-route="contact">Contact</a>
+      </nav>
+      <div id="account-area"></div>
+    </div>
+  </header>
+
+    <main id="main-content" tabindex="-1">
+    <section class="view active" id="view-video-to-wav" data-page="video-to-wav">
+      <div class="page-heading"><div class="shell narrow"><p class="eyebrow">Format converter</p><h1>Video to WAV Converter</h1><p>Extract uncompressed WAV audio from your video locally in your browser, with no registration required.</p></div></div>
+      <div class="shell converter-section" data-converter data-output="wav" data-title="Choose a video" data-help="or choose a file — MP4, MOV, WebM, AVI, MKV · up to 1 GB · media is not uploaded" data-button="Choose video" data-note="WAV output uses 16-bit PCM and preserves the source sample rate and channel layout where supported."></div>
+      <div class="shell narrow prose-section">
+        <h2>How to use the video to WAV converter</h2>
+        <ol><li>Choose or drop an MP4, MOV, WebM, AVI or MKV video above.</li><li>Press Convert. The media is processed locally in this browser tab; no account or registration is required to start.</li><li>Preview the result and download the WAV file.</li></ol>
+        <h2>Why convert video to WAV?</h2>
+        <p>A video file stores its soundtrack as an encoded audio stream, often AAC. A WAV converter gives editors, DAWs and transcription tools the uncompressed PCM audio they expect. The conversion does not upload the video: FFmpeg.wasm reads the selected file and creates the WAV entirely on your device.</p>
+        <h2>WAV bit depth and sample rate</h2>
+        <p>This converter writes 16-bit PCM WAV files and preserves the source track's sample rate and channel layout where the browser engine supports it. For example, a 48 kHz stereo source remains 48 kHz stereo in the WAV output. WAV is uncompressed, so the file is larger than MP3, but converting does not restore detail that was already absent from the source audio.</p>
+        <h2>Local processing and registration</h2>
+        <p>Your selected video and generated audio stay in your browser. You do not need to register to use the converter. The media engine itself may download from a CDN on first use, but the engine code does not contain your file, and the video is never sent to a conversion server.</p>
+        <h2>Batch conversion and plan limits</h2>
+        <p>Batch conversion follows the site's existing plan entitlements. The active plan's batch limit is shown beside the file picker, and the converter applies that limit automatically. See <a href="/pricing/">pricing</a> for the current plan comparison; no separate video-to-WAV pricing applies.</p>
+        <h2>Other conversion tools</h2>
+        <p><a href="/mp4-to-wav/">MP4 to WAV</a> · <a href="/video-to-mp3/">Video to MP3</a> · <a href="/mp3-to-wav/">MP3 to WAV</a> · <a href="/mp4-to-mp3/">MP4 to MP3</a> · <a href="/flac-to-mp3/">FLAC to MP3</a> — or return to the <a href="/">Video to Audio home page</a>.</p>
+        <h2>Frequently asked questions</h2>
+        <h3>How do I convert video to WAV?</h3><p>Choose a video in the converter, press Convert, then preview and download the WAV. The conversion runs locally in your browser, and no registration is required to start.</p><h3>What WAV bit depth and sample rate are used?</h3><p>The converter writes uncompressed 16-bit PCM WAV audio and preserves the source audio track's sample rate and channel layout where supported. A WAV file cannot add quality that was not present in the video.</p><h3>Can I convert multiple videos at once?</h3><p>Batch conversion depends on your current plan. The converter applies the site's existing plan entitlements automatically and shows the batch limit for the active plan.</p><h3>Are my videos uploaded?</h3><p>No. FFmpeg.wasm runs locally in your browser tab. The engine code may download from a CDN on first use, but your media never leaves your device.</p>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+    <div class="shell footer-grid">
+      <div>
+        <a class="brand footer-brand" href="/" data-route="home"><span class="brand-mark" aria-hidden="true">♪</span><span>Video to Audio</span></a>
+        <p>Browser-based video to audio extraction. Media files are not uploaded by the converter.</p>
+        <p>Contact: <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a></p>
+      </div>
+      <nav aria-label="Footer converter links"><h2>Converter</h2><a href="/convert/">Video to Audio</a><a href="/mp3-converter/">MP3 Converter</a><a href="/mp4-to-mp3/">MP4 to MP3</a><a href="/mov-to-mp3/">MOV to MP3</a><a href="/webm-to-mp3/">WebM to MP3</a><a href="/mkv-to-mp3/">MKV to MP3</a><a href="/avi-to-mp3/">AVI to MP3</a><a href="/video-to-mp3/">Video to MP3</a><a href="/video-to-wav/">Video to WAV</a><a href="/how-to/">How to</a></nav><nav aria-label="Footer audio format links"><h2>Audio formats</h2><a href="/wav-to-mp3/">WAV to MP3</a><a href="/m4a-to-mp3/">M4A to MP3</a><a href="/flac-to-mp3/">FLAC to MP3</a><a href="/ogg-to-mp3/">OGG to MP3</a><a href="/aac-to-mp3/">AAC to MP3</a><a href="/mp3-to-wav/">MP3 to WAV</a><a href="/mp4-to-wav/">MP4 to WAV</a></nav>
+      <nav aria-label="Footer related tools"><h2>Related tool</h2><a href="https://videocompressor.cc/">Video Compressor — shrink a video file</a></nav>
+      <nav aria-label="Footer legal links"><h2>Support &amp; legal</h2><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/legal/">Legal</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
+    </div>
+    <div class="shell footer-bottom">
+      <p>Only convert content you own or have permission to use.</p>
+      <p>Media processing is local; engine resources may still be downloaded from a CDN.</p>
+    </div>
+  </footer>
+
+  <template id="converter-template">
+    <div class="converter" novalidate>
+      <div class="upload-panel">
+        <label class="drop-zone" for="video-file">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong class="upload-title"></strong>
+          <span class="upload-help">or choose a file — MP4, MOV, WebM, AVI, MKV · up to 1 GB · media is not uploaded</span>
+          <span class="upload-plan"></span>
+          <span class="file-button">Choose video</span>
+          <input id="video-file" class="file-input" type="file" accept="video/*,.mp4,.mov,.webm,.avi,.mkv,.m4v">
+        </label>
+        <div class="file-summary" hidden>
+          <strong class="file-name"></strong>
+          <ul class="file-meta">
+            <li class="file-size"></li><li class="file-type"></li><li class="file-duration"></li><li class="file-resolution"></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="settings-panel">
+        <fieldset class="format-fieldset">
+          <legend>Output format</legend>
+          <div class="format-options">
+            <label><input type="radio" name="audio-format" value="mp3" checked><span>MP3</span></label>
+            <label><input type="radio" name="audio-format" value="wav"><span>WAV</span></label>
+            <label><input type="radio" name="audio-format" value="flac"><span>FLAC</span></label>
+            <label><input type="radio" name="audio-format" value="aac"><span>AAC</span></label>
+          </div>
+        </fieldset>
+        <div class="setting-field">
+          <label class="quality-label">Bitrate / quality</label>
+          <select class="quality-select">
+            <option value="128k">128 kbps — small speech file</option>
+            <option value="192k" selected>192 kbps — balanced</option>
+            <option value="320k">320 kbps — highest MP3/AAC setting</option>
+          </select>
+        </div>
+        <div class="trim-grid">
+          <div class="setting-field"><label>Start time <span>(optional, mm:ss)</span></label><input class="trim-start" type="text" inputmode="numeric" placeholder="0:00" pattern="[0-9:]*"></div>
+          <div class="setting-field"><label>End time <span>(optional, mm:ss)</span></label><input class="trim-end" type="text" inputmode="numeric" placeholder="End of file" pattern="[0-9:]*"></div>
+        </div>
+        <p class="conversion-note">The output cannot be higher quality than the audio already in the source video.</p>
+        <p class="plan-note" role="status"></p>
+        <button class="button button-primary convert-button" type="button">Convert to MP3</button>
+
+        <section class="progress-panel" aria-live="polite" hidden>
+          <div class="progress-track" role="progressbar" aria-label="Conversion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-bar"></span>
+          </div>
+          <p class="progress-status">Preparing conversion…</p>
+          <button class="button button-secondary cancel-button" type="button">Cancel conversion</button>
+        </section>
+
+        <section class="error-panel" role="alert" tabindex="-1" hidden>
+          <h2>Conversion could not finish</h2>
+          <p class="error-message"></p>
+          <div class="error-actions">
+            <button class="button button-primary retry-button" type="button">Retry conversion</button>
+            <button class="button button-secondary choose-again-button" type="button">Choose another file</button>
+          </div>
+          <p class="error-help">For codec errors, try an MP4 with a common audio codec or a smaller file. For engine-loading errors, check your connection before retrying. Do not send the media file to support.</p>
+        </section>
+
+        <section class="result-panel" aria-live="polite" hidden>
+          <h2>Your audio is ready</h2>
+          <p class="result-summary"></p>
+          <audio class="audio-preview" controls preload="metadata"></audio>
+          <div class="result-actions">
+            <a class="button button-primary download-button" download>Download audio</a>
+            <button class="button button-secondary reset-button" type="button">Convert another file</button>
+          </div>
+          <ul class="batch-results" hidden></ul>
+        </section>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
