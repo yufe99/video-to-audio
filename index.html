@@ -131,6 +131,97 @@
 
       <div class="shell content-section">
         <div class="section-heading">
+          <p class="eyebrow">Quick answer</p>
+          <h2>Extract audio from video without uploading it</h2>
+          <p>This audio extractor online works entirely inside your browser: the video is decoded on your own device, its audio track is pulled out, and the file is never sent to a conversion server.</p>
+        </div>
+      </div>
+
+      <div class="shell content-section">
+        <div class="section-heading">
+          <p class="eyebrow">A real example</p>
+          <h2>A 4-minute-12-second MP4 becomes a same-name MP3</h2>
+          <p>Take an ordinary recording — a 4-minute-12-second MP4 named <code>interview-take-2.mp4</code> with a stereo audio track. Drop it on the converter above, leave MP3 selected and press Convert: when the progress bar finishes you can preview the audio on the page and download <code>interview-take-2.mp3</code>. The output keeps the base name of your source file and only the extension changes, so the MP3 always sits next to the right video in your folder.</p>
+          <p>The converter above extracts audio from video locally in your browser — MP4, MOV, WebM, AVI and MKV to MP3, with Pro adding lossless WAV and FLAC output and partial trimming.</p>
+        </div>
+      </div>
+
+      <div class="shell content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Input and output</p>
+          <h2>What changes and what stays the same</h2>
+          <p>The same conversion, field by field. Duration and channel layout carry over untouched; only the container, the size and the extension change.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="format-table">
+            <thead><tr><th scope="col">Detail</th><th scope="col">Input: <code>interview-take-2.mp4</code></th><th scope="col">Output: <code>interview-take-2.mp3</code></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Duration</th><td>4:12</td><td>4:12 — the whole audio track, nothing trimmed away</td></tr>
+              <tr><th scope="row">Channels</th><td>Stereo (2 channels)</td><td>Stereo (2 channels) — the layout of the source track is kept</td></tr>
+              <tr><th scope="row">Size</th><td>48.2 MB, most of it picture</td><td>About 4.0 MB as MP3 at 128 kbps</td></tr>
+              <tr><th scope="row">File name</th><td><code>interview-take-2.mp4</code></td><td><code>interview-take-2.mp3</code> — same base name, new extension</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">The output size is arithmetic rather than a measurement: 128 kbps × 252 seconds ÷ 8 ≈ 4.0 MB, plus a small header. A longer video or a higher bitrate setting changes the number, not the pattern.</p>
+      </div>
+
+      <div class="shell content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Why it is instant</p>
+          <h2>No upload, so no queue</h2>
+        </div>
+        <div class="prose-columns">
+          <p><strong>Server converters upload first.</strong> The usual video to audio converter sends your file to a machine somewhere else, waits for a free worker, converts it and hands back a download link — which is why those sites show an upload bar and a queue position.</p>
+          <p><strong>Here the work already happens on your machine.</strong> The conversion engine runs in this browser tab, so the file is read straight from your disk into memory. There is nothing to transfer and nothing to wait for, and conversion starts the moment you press Convert.</p>
+          <p><strong>Nothing is left behind.</strong> Because no server ever receives the video, there is no server copy to keep, expire or delete. Closing the tab releases the temporary data the browser used.</p>
+          <p><strong>One honest caveat.</strong> The engine code itself downloads from a CDN the first time you convert, so the very first run needs a connection — after that the same tab can keep converting offline.</p>
+        </div>
+      </div>
+
+      <div class="shell content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Input formats</p>
+          <h2>MP4, MOV, WebM, AVI and MKV in practice</h2>
+          <p>All five containers are read by the browser engine and all five end up as the same kind of audio file. What differs is where the file usually comes from and how likely it is to hold an audio track the engine can decode.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="format-table">
+            <thead><tr><th scope="col">Format</th><th scope="col">Where you meet it</th><th scope="col">What to expect</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">MP4</th><td>Phones, cameras, downloads, screen recorders</td><td>The most reliable input — the audio track is usually AAC, which the engine decodes without trouble.</td></tr>
+              <tr><th scope="row">MOV</th><td>iPhone, iPad and Mac recordings</td><td>Same family as MP4 and just as dependable; files are often larger because they carry more editing metadata.</td></tr>
+              <tr><th scope="row">WebM</th><td>Browser captures and screen recordings</td><td>Often carries Opus or Vorbis audio. Both are supported, and the extracted sound is exactly as good as the capture.</td></tr>
+              <tr><th scope="row">AVI</th><td>Older cameras and capture cards</td><td>Works, but the audio inside is sometimes an unusual codec; if a file fails, re-saving it as MP4 is the quickest fix.</td></tr>
+              <tr><th scope="row">MKV</th><td>Ripped or recorded media, multi-track files</td><td>Handled well, including files with several audio tracks — the engine reads the first audio track it finds, so check the preview if the file has more than one.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">A container does not set audio quality: a quiet or heavily compressed track inside any of these formats produces a quiet or compressed MP3. A video with no audio track at all has nothing to extract.</p>
+      </div>
+
+      <div class="shell content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Quality and trimming</p>
+          <h2>What Free gives you, and where quality is lost</h2>
+        </div>
+        <div class="prose-columns">
+          <p><strong>Free: MP3 at 128 kbps, the whole file.</strong> That is the right size for speech, lectures, interviews and everyday listening, and it is what the Free plan exports. Trimming is not part of Free, so a Free conversion always covers the entire audio track.</p>
+          <p><strong>Pro: higher bitrates, lossless output, partial trimming.</strong> On Pro you can raise MP3 to 320 kbps, export lossless WAV or FLAC for editing, and set a start and end time so only that section is extracted.</p>
+          <p><strong>Where quality is lost.</strong> MP3 and AAC are lossy, so re-encoding discards a little of the source. A higher bitrate cannot add back what the video never had — a 320 kbps MP3 made from a low-bitrate track is only a bigger file. Lossless WAV or FLAC keeps exactly what is in the track, no more and no less.</p>
+          <p><strong>Where content is lost.</strong> Trimming drops everything outside the range you set, and a video with no audio track, a damaged file or an unsupported codec produces no audio at all. If a conversion fails, an MP4 with a common audio codec is the most reliable fallback.</p>
+        </div>
+      </div>
+
+      <div class="shell content-section">
+        <div class="notice-card">
+          <h2>Ready to extract your own audio?</h2>
+          <p>Drag a video onto the converter above to start. The converter above extracts audio from video locally in your browser — MP4, MOV, WebM, AVI and MKV to MP3, with Pro adding lossless WAV and FLAC output and partial trimming. No account, no watermark, and your file never leaves your device. Need an uncompressed track for an editor or DAW instead? Use the <a href="/video-to-wav/">Video to WAV converter</a>.</p>
+        </div>
+      </div>
+
+      <div class="shell content-section">
+        <div class="section-heading">
           <p class="eyebrow">What the tool gives you</p>
           <h2>One conversion task, without the upload</h2>
           <p>Most online converters upload your video to a server, convert it there, and keep a copy for a while. This one doesn't. The conversion engine (FFmpeg) runs entirely on your device — the same technology, none of the upload.</p>
@@ -522,7 +613,7 @@
         <p>Browser-based video to audio extraction. Media files are not uploaded by the converter.</p>
         <p>Contact: <a href="mailto:hello@videotoaudio.site">hello@videotoaudio.site</a></p>
       </div>
-      <nav aria-label="Footer converter links"><h2>Converter</h2><a href="#/convert">Video to Audio</a><a href="/mp3-converter/">MP3 Converter</a><a href="/mp4-to-mp3/">MP4 to MP3</a><a href="/mov-to-mp3/">MOV to MP3</a><a href="/webm-to-mp3/">WebM to MP3</a><a href="/mkv-to-mp3/">MKV to MP3</a><a href="/avi-to-mp3/">AVI to MP3</a><a href="/video-to-mp3/">Video to MP3</a><a href="/how-to/">How to</a><a href="/how-to-turn-video-into-audio/">How to turn video into audio</a><a href="/extract-audio-from-video-iphone/">Extract audio on iPhone</a><a href="/turn-video-to-audio/">Turn video to audio</a></nav><nav aria-label="Footer audio format links"><h2>Audio formats</h2><a href="/wav-to-mp3/">WAV to MP3</a><a href="/m4a-to-mp3/">M4A to MP3</a><a href="/flac-to-mp3/">FLAC to MP3</a><a href="/ogg-to-mp3/">OGG to MP3</a><a href="/aac-to-mp3/">AAC to MP3</a><a href="/mp3-to-wav/">MP3 to WAV</a><a href="/mp4-to-wav/">MP4 to WAV</a></nav>
+      <nav aria-label="Footer converter links"><h2>Converter</h2><a href="#/convert">Video to Audio</a><a href="/mp3-converter/">MP3 Converter</a><a href="/mp4-to-mp3/">MP4 to MP3</a><a href="/mov-to-mp3/">MOV to MP3</a><a href="/webm-to-mp3/">WebM to MP3</a><a href="/mkv-to-mp3/">MKV to MP3</a><a href="/avi-to-mp3/">AVI to MP3</a><a href="/video-to-mp3/">Video to MP3</a><a href="/how-to/">How to</a><a href="/how-to-turn-video-into-audio/">How to turn video into audio</a><a href="/extract-audio-from-video-iphone/">Extract audio on iPhone</a><a href="/turn-video-to-audio/">Turn video to audio</a></nav><nav aria-label="Footer audio format links"><h2>Audio formats</h2><a href="/wav-to-mp3/">WAV to MP3</a><a href="/m4a-to-mp3/">M4A to MP3</a><a href="/flac-to-mp3/">FLAC to MP3</a><a href="/ogg-to-mp3/">OGG to MP3</a><a href="/aac-to-mp3/">AAC to MP3</a><a href="/mp3-to-wav/">MP3 to WAV</a><a href="/mp4-to-wav/">MP4 to WAV</a><a href="/video-to-wav/">Video to WAV</a></nav>
       <nav aria-label="Footer related tools"><h2>Related tool</h2><a href="https://videocompressor.cc/">Video Compressor — shrink a video file</a></nav>
       <nav aria-label="Footer legal links"><h2>Support &amp; legal</h2><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="#/legal">Legal</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
     </div>
